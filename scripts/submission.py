@@ -123,6 +123,8 @@ def process(issue, out, fetch=download):
     folder.mkdir(parents=True)
     if image:
         (folder / "preview.webp").write_bytes(image)
+        name, picture = preview.for_telegram(image)
+        (out / name).write_bytes(picture)
     meta = gallery.make_meta(entry_id, title, description, author, issue["created_at"][:10], config, bool(image))
     (folder / "config.json").write_bytes(gallery.dump_json(config))
     (folder / "meta.json").write_bytes(gallery.dump_json(meta))

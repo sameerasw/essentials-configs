@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from PIL import Image
 
 import gallery
+import notify
 import preview
 import submission
 import summarize
@@ -189,6 +190,65 @@ class SubmissionTest(unittest.TestCase):
         (folder / "run.sh").write_text("id")
         with self.assertRaises(gallery.Invalid):
             gallery.check_entry(folder)
+
+
+class NotifyTest(unittest.TestCase):
+    REPO = "sameerasw/essentials-configs"
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.out = Path(folder.name)
+
+    def bundle(self, image, **options):
+        files = {CONFIG_URL: json.dumps(config({"island_show_media": True})).encode(), IMAGE_URL: image}
+        submission.process(issue(image=IMAGE_URL, **options), self.out, fetch=lambda url, limit, label: files[url])
+        return gallery.check_entry(next((self.out / "configs").iterdir()))
+
+    def pull(self, action="closed", merged=True, ref="submission/12", owner=REPO):
+        head = {"ref": ref, "repo": {"full_name": owner}}
+        pull = {"html_url": "https://github.com/x/pull/13", "title": "Add <x>", "merged": merged, "additions": 1200, "deletions": 3}
+        return {"action": action, "sender": {"login": "sameerasw"}, "pull_request": {**pull, "head": head}}
+
+    def test_submission_message(self):
+        meta = self.bundle(picture("PNG"), title="Hi @team <b>", description="A & B")
+        text, buttons = notify.submission_message(meta, self.REPO, 13, 12)
+        self.assertNotIn("@team", text)
+        self.assertIn("&lt;b&gt;", text)
+        self.assertIn("<blockquote>A &amp; B</blockquote>", text)
+        self.assertEqual(buttons[0]["url"], f"https://github.com/{self.REPO}/pull/13")
+
+    def test_longest_caption_fits(self):
+        meta = self.bundle(picture("PNG"), title="T" * 60, description="d" * 500)
+        meta["device"] = {"brand": "b" * 40, "model": "m" * 40, "android": "17", "screen": "10000x10000"}
+        meta["author"]["login"] = "a" * 39
+        meta["sections"] = ["device", "interactions", "placement", "plugins", "timing", "visuals"]
+        for text, _ in (notify.submission_message(meta, self.REPO, 13, 12), notify.published_message(meta, None)):
+            self.assertLessEqual(len(notify.re.sub(r"<[^>]+>", "", text)), 1024)
+
+    def test_pictures(self):
+        for kind, name, frames in (("PNG", "telegram.jpg", 1), ("GIF", "telegram.gif", 3)):
+            made, data = preview.for_telegram(preview.convert(picture(kind)))
+            with Image.open(io.BytesIO(data)) as image:
+                self.assertEqual((made, getattr(image, "n_frames", 1)), (name, frames))
+
+    def test_events(self):
+        self.bundle(picture("PNG"))
+
+        def text(event):
+            message = notify.event_message(event, self.REPO, self.out / "configs")
+            return message and message[0]
+
+        self.assertIn("Config published", text(self.pull()))
+        self.assertIn("Config not added", text(self.pull(merged=False)))
+        self.assertIsNone(text(self.pull("opened", merged=False)))
+        self.assertIn("Merged PR", text(self.pull(owner="someone/fork")))
+        self.assertIn("PR opened", text(self.pull("opened", merged=False, ref="fix")))
+        base = {"html_url": "https://github.com/x/issues/1", "labels": []}
+        event = {"action": "opened", "sender": {"login": "a"}, "issue": {**base, "title": "Bug <1>"}}
+        self.assertIn("Bug &lt;1&gt;", text(event))
+        event["issue"] = {**base, "title": "[Config]: Mine"}
+        self.assertIsNone(text(event))
 
 
 if __name__ == "__main__":
