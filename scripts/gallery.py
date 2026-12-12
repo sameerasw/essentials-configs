@@ -281,7 +281,10 @@ def check_entry(folder):
 
 def check_featured(ids):
     """Checks the list of configs shown first, in that order."""
-    featured = parse_json(FEATURED.read_bytes())
+    try:
+        featured = parse_json(FEATURED.read_bytes())
+    except Invalid:
+        raise Invalid('featured.json is not valid JSON. Each id needs quotes, like ["glass-island", "slim-duo"].') from None
     if not isinstance(featured, list) or not all(isinstance(i, str) for i in featured):
         raise Invalid("featured.json must be a list of config ids.")
     if len(set(featured)) != len(featured):
