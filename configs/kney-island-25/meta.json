@@ -1,0 +1,29 @@
+{
+  "id": "kney-island-25",
+  "title": "Kney_Island",
+  "description": "",
+  "author": {
+    "login": "der-kney",
+    "id": 263422310
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 127,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 10 Pro XL",
+    "android": "17",
+    "screen": "1344x2992"
+  },
+  "displays": [],
+  "preview": null
+}
