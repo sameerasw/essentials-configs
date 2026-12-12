@@ -22,4 +22,18 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
       - run: python scripts/validate.py
-      - run: python scripts/build_index.py dist
+
+  # Starts a website build, which picks up the configs on main
+  deploy:
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      SITE_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
+    steps:
+      - if: env.SITE_DEPLOY_HOOK == ''
+        run: echo "::notice::SITE_DEPLOY_HOOK is not set, so the website was not rebuilt."
+      - if: env.SITE_DEPLOY_HOOK != ''
+        run: curl -fsS --retry 3 -X POST -o /dev/null "$SITE_DEPLOY_HOOK"

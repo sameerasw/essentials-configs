@@ -31,7 +31,7 @@ To reject a submission, close both the pull request and the issue.
 
 ## Take a config down
 
-Delete its folder in `configs` and push. It disappears from the next index build, but stays in Git history and in copies people downloaded.
+Delete its folder in `configs` and push. It disappears from the website after the next build, but stays in Git history and in copies people downloaded.
 
 ## Update the allowed settings
 
@@ -43,10 +43,16 @@ python3 scripts/validate.py --fix
 
 Check the diff before committing. Wait until the app version with the new settings is released, or people will share settings others can't import yet.
 
-## Build the files for the website
+## Publish to the website
+
+[sameerasw.com/essentials/configs](https://sameerasw.com/essentials/configs) copies the configs from `main` each time it builds. The Validate workflow starts that build after every push to `main`, through a Cloudflare deploy hook.
+
+To set it up, open the `sameerasw-com` Worker in the Cloudflare dashboard, go to **Settings > Builds > Deploy Hooks** and create a hook for `main`. Save its URL as a secret; the command asks for the value:
 
 ```bash
-python3 scripts/build_index.py dist
+gh secret set SITE_DEPLOY_HOOK --repo sameerasw/essentials-configs
 ```
 
-This writes `index.json`, plus `<id>.json` and `<id>.webp` for each config. Titles and descriptions are plain text written by strangers, so show them as text, never as HTML or Markdown.
+Anyone with the URL can start builds, so keep it private. It can't change the site or read anything.
+
+Titles and descriptions are plain text written by strangers, so show them as text, never as HTML or Markdown.

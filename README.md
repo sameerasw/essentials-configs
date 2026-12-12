@@ -4,16 +4,18 @@ Community configs for [Essentials](https://github.com/sameerasw/essentials), the
 
 ## Use a config
 
-1. Open a folder in [`configs`](configs) and download its `config.json`.
-2. In Essentials, open the same feature's help sheet and import the file.
-3. Pick the sections you want, then apply.
+1. Open the [gallery](https://sameerasw.com/essentials/configs) on your phone and pick a config.
+2. Tap **Import in Essentials**.
+3. Choose the sections you want, then apply.
+
+You can also download a file and import it from the feature's help sheet in the app.
 
 Importing replaces your current settings for those sections, so save your own config first if you want to go back. Needs a version of Essentials with config sharing; the version each config was made with is in its `meta.json`.
 
 ## Share yours
 
-1. In Essentials, open the feature's help sheet and save its config.
-2. Open [Share a config](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml), upload the file and add a screenshot or GIF if you like.
+1. In Essentials, open the feature's help sheet, tap share, then **Publish to gallery**. This saves the file and opens the form.
+2. Attach the file to the [form](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml) and add a screenshot or GIF if you like.
 3. The checks run on their own. Every config is then reviewed by a person before it's added.
 
 To change or remove a config you shared, see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -34,7 +36,7 @@ Found a way around this? See [SECURITY.md](SECURITY.md).
 | --- | --- |
 | `configs/<id>/` | One config: `config.json`, `meta.json` and an optional `preview.webp` |
 | `schema/settings.json` | Allowed settings and actions, exported from the app |
-| `scripts/` | Submission processing, checks and the index builder |
+| `scripts/` | Submission processing, and checks |
 
 Maintainer notes are in [docs/maintaining.md](docs/maintaining.md).
 

@@ -9,7 +9,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from PIL import Image
 
-import build_index
 import gallery
 import preview
 import submission
@@ -140,7 +139,6 @@ class SubmissionTest(unittest.TestCase):
         self.assertNotIn("@team", body)
         self.assertNotIn("<b>", body)
         self.assertIn("`duo_tap_action` runs `ToggleMute`", body)
-        self.assertEqual(build_index.build(out / "dist", out / "configs"), 1)
 
     def test_errors_are_collected(self):
         result, out = self.run_issue(issue(title="_No response_", config_text="http://evil.example/x.json"), {})
