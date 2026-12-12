@@ -1,0 +1,33 @@
+{
+  "id": "sameera-s-island-config-3",
+  "title": "Sameera's Island Config",
+  "description": "Sharing my island configs with almost every feature and plugin enabled. ( ╹▽╹ )",
+  "author": {
+    "login": "sameerasw",
+    "id": 68902530
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "settings": 231,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro",
+    "android": "17",
+    "screen": "960x2142"
+  },
+  "displays": [
+    "1084x2412",
+    "960x2142"
+  ],
+  "preview": "preview.webp"
+}
