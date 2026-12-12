@@ -1,0 +1,43 @@
+name: Telegram Notify
+
+# New submissions are announced by the Submission workflow, once their pull request exists
+on:
+  issues:
+    types: [opened, closed]
+  pull_request_target:
+    types: [opened, closed, reopened]
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Id of a published config to announce
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Always main, never the code from the pull request
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - if: github.event_name == 'workflow_dispatch'
+        env:
+          CONFIG: ${{ inputs.config }}
+        run: |
+          pip install -r requirements.txt
+          mkdir media
+          if [ -f "configs/$CONFIG/preview.webp" ]; then python scripts/preview.py --telegram "configs/$CONFIG/preview.webp" media; fi
+      - env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001653455300' }}
+          TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID || '71370' }}
+          CONFIG: ${{ inputs.config }}
+        run: python scripts/notify.py ${CONFIG:+--config "$CONFIG" --media media}

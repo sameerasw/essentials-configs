@@ -18,6 +18,22 @@ Turn on private vulnerability reporting, which SECURITY.md links to:
 gh api -X PUT repos/sameerasw/essentials-configs/private-vulnerability-reporting
 ```
 
+## Telegram messages
+
+New submissions, published configs, other issues and pull requests are announced in the same Telegram topic as Essentials. Submissions come with their picture and a button to the pull request. Add the bot token; the command asks for the value:
+
+```bash
+gh secret set TELEGRAM_BOT_TOKEN --repo sameerasw/essentials-configs
+```
+
+`TELEGRAM_CHAT_ID` and `TELEGRAM_TOPIC_ID` are optional secrets for sending to another chat. Without the token, nothing is sent and everything else still works.
+
+To try it, announce a config that's already published:
+
+```bash
+gh workflow run notify.yml --repo sameerasw/essentials-configs -f config=sameera-s-duo-config-6
+```
+
 ## Changes to main
 
 The `Checks must pass` ruleset blocks anything on `main` that hasn't passed the `validate` check, for everyone. Commits can't be pushed straight to `main`, so make changes on a branch and open a pull request. If the `validate` job is renamed, update the ruleset too, or nothing can be merged.
