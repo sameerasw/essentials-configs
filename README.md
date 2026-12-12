@@ -14,11 +14,11 @@ Importing replaces your current settings for those sections, so save your own co
 
 ## Share yours
 
-1. In Essentials, open the feature's help sheet, tap share, then **Publish to gallery**. This saves the file and opens the form.
-2. Attach the file to the [form](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml) and add a screenshot or GIF if you like.
+1. In Essentials, open the feature's help sheet, tap share, then **Publish to gallery**.
+2. Sign in to GitHub if asked, add a title and a screenshot if you like, then publish. To use a GIF, attach it to the issue afterwards.
 3. The checks run on their own. Every config is then reviewed by a person before it's added.
 
-To change or remove a config you shared, see [CONTRIBUTING.md](CONTRIBUTING.md).
+You can also use the [form](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml) with a saved file. To change or remove a config you shared, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Is it safe?
 

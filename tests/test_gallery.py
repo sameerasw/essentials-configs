@@ -1,3 +1,5 @@
+import base64
+import gzip
 import io
 import json
 import sys
@@ -139,6 +141,24 @@ class SubmissionTest(unittest.TestCase):
         self.assertNotIn("@team", body)
         self.assertNotIn("<b>", body)
         self.assertIn("`duo_tap_action` runs `ToggleMute`", body)
+
+    def test_app_submission(self):
+        def embed(data):
+            code = base64.urlsafe_b64encode(gzip.compress(data)).decode().rstrip("=")
+            return f"Included by the app.\n\n<!-- essentials1:{code} -->"
+
+        valid, image = embed(json.dumps(config({"island_show_media": True})).encode()), embed(picture("PNG"))
+        result, out = self.run_issue(issue(config_text=valid, image=image), {})
+        self.assertEqual(result, {"ok": True, "errors": [], "skipped": 0})
+        self.assertTrue(next((out / "configs").iterdir()).joinpath("preview.webp").exists())
+
+        result, out = self.run_issue(issue(config_text=valid, image=f"{image}\n![gif]({IMAGE_URL})"), {IMAGE_URL: picture("GIF")})
+        with Image.open(next((out / "configs").iterdir()) / "preview.webp") as uploaded:
+            self.assertEqual(uploaded.n_frames, 3)
+
+        for bad in (valid[:-12] + " -->", "<!-- essentials1:AAAA -->", valid + valid, embed(b" " * 20_000_000)):
+            result, _ = self.run_issue(issue(config_text=bad), {})
+            self.assertFalse(result["ok"])
 
     def test_errors_are_collected(self):
         result, out = self.run_issue(issue(title="_No response_", config_text="http://evil.example/x.json"), {})

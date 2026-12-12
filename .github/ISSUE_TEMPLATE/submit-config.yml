@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        In Essentials, open the feature's help sheet, share or save its config, then upload that file here. Your GitHub username is shown next to the config.
+        It's easier from the app: open the feature's help sheet in Essentials, tap share, then **Publish to gallery**. To submit here instead, save your config to a file and upload it. Your GitHub username is shown next to the config.
   - type: input
     id: title
     attributes:

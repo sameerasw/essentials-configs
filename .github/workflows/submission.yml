@@ -13,7 +13,10 @@ concurrency:
 jobs:
   # Handles untrusted files, so it gets no write access and no secrets
   process:
-    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    # The app can't set labels for people without write access, so its issues are found by title
+    if: >-
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, '[Config]: '))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -77,4 +80,5 @@ jobs:
           else
             gh pr create --base main --head "$BRANCH" --title "Add config $ID" --body-file bundle/pull.md
           fi
+      - run: gh issue edit "$ISSUE" --add-label submission
       - run: gh issue comment "$ISSUE" --edit-last --create-if-none --body-file bundle/comment.md

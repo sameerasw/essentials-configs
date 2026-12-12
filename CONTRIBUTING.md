@@ -2,7 +2,7 @@
 
 ## Share a config
 
-Use the [Share a config](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml) form. You don't need to open a pull request; one is created for you. If a check fails, edit the issue and it runs again.
+Publish from the app, or use the [Share a config](https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml) form. You don't need to open a pull request; one is created for you. If a check fails, edit the issue and it runs again.
 
 Please:
 

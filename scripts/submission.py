@@ -5,12 +5,14 @@ result.json and, when the submission is valid, configs/<id>/ into the output fol
 """
 
 import argparse
+import base64
 import json
 import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from pathlib import Path
 
 import gallery
@@ -19,6 +21,7 @@ TITLE, DESCRIPTION, CONFIG, PREVIEW = "Title", "Description", "Config file", "Pr
 ATTACHMENT_RE = re.compile(
     r"https://github\.com/user-attachments/(?:assets/[0-9a-f-]{36}|files/\d{1,20}/[A-Za-z0-9._%-]{1,200})"
 )
+EMBEDDED_RE = re.compile(r"<!-- essentials1:([A-Za-z0-9_-]{1,65536}) -->")
 STORAGE_RE = re.compile(r"(?:[a-z0-9-]+\.githubusercontent\.com|github-production-[a-z0-9-]+\.s3(?:\.[a-z0-9-]+)?\.amazonaws\.com)")
 
 
@@ -36,13 +39,31 @@ def parse_form(body):
     return {name: "" if value == "_No response_" else value for name, value in text.items()}
 
 
-def attachment(text, label, required):
+def embedded(code, limit, label):
+    """Unpacks a file the app put in the issue: gzip in URL-safe Base64, without padding."""
+    try:
+        unpacker = zlib.decompressobj(wbits=31)
+        data = unpacker.decompress(base64.urlsafe_b64decode(code + "=" * (-len(code) % 4)), limit + 1)
+    except (ValueError, zlib.error):
+        raise gallery.Invalid(f"The {label.lower()} is damaged. Please publish from the app again.") from None
+    if len(data) > limit:
+        raise gallery.Invalid(f"The {label.lower()} is too large.")
+    if not unpacker.eof or unpacker.unused_data:
+        raise gallery.Invalid(f"The {label.lower()} is damaged. Please publish from the app again.")
+    return data
+
+
+def read_file(text, limit, label, required, fetch):
+    """Returns the uploaded file, or the one from the app if nothing was uploaded."""
     urls = list(dict.fromkeys(ATTACHMENT_RE.findall(text)))
-    if not urls and not text and not required:
+    codes = EMBEDDED_RE.findall(text)
+    if len(urls) == 1:
+        return fetch(urls[0], limit, label)
+    if not urls and len(codes) == 1:
+        return embedded(codes[0], limit, label)
+    if not text and not required:
         return None
-    if len(urls) != 1:
-        raise gallery.Invalid(f"Please upload exactly one file under {label}.")
-    return urls[0]
+    raise gallery.Invalid(f"Please upload exactly one file under {label}.")
 
 
 class StorageRedirects(urllib.request.HTTPRedirectHandler):
@@ -83,12 +104,12 @@ def process(issue, out, fetch=download):
     )
 
     def read_config():
-        url = attachment(form.get(CONFIG, ""), CONFIG, required=True)
-        return gallery.normalize_config(gallery.parse_json(fetch(url, gallery.SCHEMA["maxBytes"], CONFIG)))
+        data = read_file(form.get(CONFIG, ""), gallery.SCHEMA["maxBytes"], CONFIG, True, fetch)
+        return gallery.normalize_config(gallery.parse_json(data))
 
     def read_preview():
-        url = attachment(form.get(PREVIEW, ""), PREVIEW, required=False)
-        return preview.convert(fetch(url, preview.MAX_SOURCE_BYTES, PREVIEW)) if url else None
+        data = read_file(form.get(PREVIEW, ""), preview.MAX_SOURCE_BYTES, PREVIEW, False, fetch)
+        return preview.convert(data) if data else None
 
     if parsed := attempt(read_config):
         config, skipped = parsed
