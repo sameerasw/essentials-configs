@@ -1,0 +1,210 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Duo",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "createdAt": "2026-12-12T23:13:25Z",
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 7",
+    "android": "17",
+    "screen": "1080x2400"
+  },
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "data": {
+    "duo_arc_thickness": {
+      "type": "Float",
+      "value": 2.9409723
+    },
+    "duo_battery_charging_color": {
+      "type": "String",
+      "value": "#3F51B5"
+    },
+    "duo_battery_charging_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_battery_critical_color": {
+      "type": "String",
+      "value": "#FF1744"
+    },
+    "duo_battery_critical_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_battery_critical_level": {
+      "type": "Int",
+      "value": 10
+    },
+    "duo_battery_low_color": {
+      "type": "String",
+      "value": "#FF5722"
+    },
+    "duo_battery_low_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_battery_low_level": {
+      "type": "Int",
+      "value": 25
+    },
+    "duo_battery_percentage_only_colored": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_battery_power_save_color": {
+      "type": "String",
+      "value": "#FF9800"
+    },
+    "duo_battery_power_save_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_camera_offset_x": {
+      "type": "Float",
+      "value": 50.0
+    },
+    "duo_camera_offset_y": {
+      "type": "Float",
+      "value": 2.82
+    },
+    "duo_camera_size": {
+      "type": "Float",
+      "value": 1.41
+    },
+    "duo_custom_color": {
+      "type": "String",
+      "value": "#FFFFFF"
+    },
+    "duo_differentiate_wifi": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_disable_interactions_in_fullscreen": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_dot_size": {
+      "type": "Float",
+      "value": 1.6328125
+    },
+    "duo_hide_on_shade": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_locked": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_screen_off": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_screen_off_only_idle": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_island_combined": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_keep_in_fullscreen": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_match_island_colors": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_outline_color_mode": {
+      "type": "Int",
+      "value": 1
+    },
+    "duo_outline_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_outline_opacity": {
+      "type": "Float",
+      "value": 1.0
+    },
+    "duo_outline_thickness": {
+      "type": "Float",
+      "value": 6.0
+    },
+    "duo_ring_radius": {
+      "type": "Float",
+      "value": 0.40208334
+    },
+    "duo_rotate_album_art": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_battery_percentage": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_flashlight": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_media": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_networks": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_progress": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_time": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_when_island_dismissed": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_slide_invert_direction": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_slide_mode": {
+      "type": "String",
+      "value": "none"
+    },
+    "duo_slide_track": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_tap_for_brief": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_time_text_scale": {
+      "type": "Float",
+      "value": 0.7
+    },
+    "duo_use_auto_detect": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_use_material_you": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
