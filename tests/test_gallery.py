@@ -233,13 +233,11 @@ class NotifyTest(unittest.TestCase):
                 self.assertEqual((made, getattr(image, "n_frames", 1)), (name, frames))
 
     def test_events(self):
-        self.bundle(picture("PNG"))
-
         def text(event):
-            message = notify.event_message(event, self.REPO, self.out / "configs")
+            message = notify.event_message(event, self.REPO)
             return message and message[0]
 
-        self.assertIn("Config published", text(self.pull()))
+        self.assertIsNone(text(self.pull()))
         self.assertIn("Config not added", text(self.pull(merged=False)))
         self.assertIsNone(text(self.pull("opened", merged=False)))
         self.assertIn("Merged PR", text(self.pull(owner="someone/fork")))

@@ -28,6 +28,8 @@ gh secret set TELEGRAM_BOT_TOKEN --repo sameerasw/essentials-configs
 
 `TELEGRAM_CHAT_ID` and `TELEGRAM_TOPIC_ID` are optional secrets for sending to another chat. Without the token, nothing is sent and everything else still works.
 
+Pull requests from forks aren't announced, because GitHub doesn't give them the token. Configs they add are still announced once merged.
+
 To try it, announce a config that's already published:
 
 ```bash

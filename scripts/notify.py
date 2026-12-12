@@ -17,7 +17,8 @@ import summarize
 GALLERY_URL = "https://sameerasw.com/essentials/configs"
 FEATURE_NAMES = {"Island": "Island", "Duo": "Duo", "Statusbar icons": "Status bar icons"}
 MEDIA = {"telegram.jpg": ("sendPhoto", "photo", "image/jpeg"), "telegram.gif": ("sendAnimation", "animation", "image/gif")}
-BRANCH_RE = re.compile(r"submission/(\d+)")
+BRANCH_RE = re.compile(r"submission/\d+")
+PULL_RE = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+")
 
 
 def esc(text):
@@ -69,17 +70,12 @@ def published_message(meta, pull_url):
     return text, buttons + ([button("View PR", pull_url)] if pull_url else [])
 
 
-def find_config(number, root):
-    folders = [p for p in root.iterdir() if p.name.endswith(f"-{number}")]
-    return gallery.check_entry(folders[0]) if len(folders) == 1 else None
-
-
 def is_submission(issue):
     labels = {label["name"] for label in issue["labels"]}
     return "submission" in labels or issue["title"].startswith("[Config]: ")
 
 
-def event_message(event, repo, root=gallery.CONFIGS):
+def event_message(event, repo):
     """Returns the message for an issue or pull request, or None if it's announced elsewhere."""
     action, sender = event["action"], person(event["sender"]["login"])
     if issue := event.get("issue"):
@@ -91,13 +87,10 @@ def event_message(event, repo, root=gallery.CONFIGS):
     pull = event["pull_request"]
     title = link(pull["html_url"], pull["title"])
     same_repo = (pull["head"]["repo"] or {}).get("full_name") == repo
-    if same_repo and (number := BRANCH_RE.fullmatch(pull["head"]["ref"])):
-        if action != "closed":
-            return None
-        if not pull["merged"]:
+    if same_repo and BRANCH_RE.fullmatch(pull["head"]["ref"]):
+        if action == "closed" and not pull["merged"]:
             return f"🚫 <b>Config not added</b>\n{title}, closed by {sender}", []
-        if meta := find_config(number[1], root):
-            return published_message(meta, pull["html_url"])
+        return None
     status = "💜 Merged PR" if pull["merged"] else f"🔵 PR {esc(action)}"
     changes = f"<code>(+{pull['additions']:,} -{pull['deletions']:,})</code>"
     return f"<b>{status}: {esc(repo)}</b>\n{title} by {sender}\n{changes}", []
@@ -144,7 +137,7 @@ def main():
     parser.add_argument("--bundle", type=Path, help="announce the submission in this folder")
     parser.add_argument("--pull", type=int, help="pull request made for the submission")
     parser.add_argument("--config", help="announce this published config")
-    parser.add_argument("--media", type=Path, help="folder with the picture for --config")
+    parser.add_argument("--media", type=Path, help="folder with the picture and pull request link for --config")
     args = parser.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text("utf-8"))
@@ -153,7 +146,11 @@ def main():
     if args.config:
         if not gallery.ID_RE.fullmatch(args.config):
             sys.exit("That is not a config id.")
-        message = published_message(gallery.check_entry(gallery.CONFIGS / args.config), None)
+        link_file = args.media / "pull.txt" if args.media else None
+        pull_url = link_file.read_text("utf-8").strip() if link_file and link_file.is_file() else ""
+        message = published_message(
+            gallery.check_entry(gallery.CONFIGS / args.config), pull_url if PULL_RE.fullmatch(pull_url) else None
+        )
         media = find_media(args.media) if args.media else None
     elif args.pull:
         (folder,) = (args.bundle / "configs").iterdir()

@@ -4,8 +4,11 @@ name: Telegram Notify
 on:
   issues:
     types: [opened, closed]
-  pull_request_target:
+  pull_request:
     types: [opened, closed, reopened]
+  push:
+    branches: [main]
+    paths: ["configs/**"]
   workflow_dispatch:
     inputs:
       config:
@@ -14,30 +17,54 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   notify:
+    # Pull requests from forks can't use the bot token
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Always main, never the code from the pull request
+      # Only code that's on main, never from the pull request
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+      - if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE"
+          git diff --no-renames --diff-filter=A --name-only "$BEFORE" HEAD -- 'configs/*/meta.json' | cut -d/ -f2 > ids.txt
       - if: github.event_name == 'workflow_dispatch'
         env:
           CONFIG: ${{ inputs.config }}
+        run: echo "$CONFIG" > ids.txt
+      - if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           pip install -r requirements.txt
-          mkdir media
-          if [ -f "configs/$CONFIG/preview.webp" ]; then python scripts/preview.py --telegram "configs/$CONFIG/preview.webp" media; fi
+          while read -r id; do
+            mkdir -p "media/$id"
+            if [ -f "configs/$id/preview.webp" ]; then
+              python scripts/preview.py --telegram "configs/$id/preview.webp" "media/$id"
+            fi
+            gh pr list --state merged --head "submission/${id##*-}" --json url --jq '.[0].url // ""' > "media/$id/pull.txt" < /dev/null
+          done < ids.txt
       - env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001653455300' }}
           TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID || '71370' }}
-          CONFIG: ${{ inputs.config }}
-        run: python scripts/notify.py ${CONFIG:+--config "$CONFIG" --media media}
+        run: |
+          if [ ! -f ids.txt ]; then
+            python scripts/notify.py
+            exit
+          fi
+          while read -r id; do
+            python scripts/notify.py --config "$id" --media "media/$id"
+          done < ids.txt
