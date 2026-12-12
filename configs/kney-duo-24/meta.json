@@ -1,0 +1,28 @@
+{
+  "id": "kney-duo-24",
+  "title": "Kney_Duo",
+  "description": "",
+  "author": {
+    "login": "der-kney",
+    "id": 263422310
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Duo",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 29,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 10 Pro XL",
+    "android": "17",
+    "screen": "1344x2992"
+  },
+  "displays": [],
+  "preview": null
+}
