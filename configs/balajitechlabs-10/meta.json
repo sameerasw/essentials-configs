@@ -1,0 +1,29 @@
+{
+  "id": "balajitechlabs-10",
+  "title": "balajitechlabs:-)",
+  "description": "Sharing my config: ༼ つ ◕‿◕ ༽つ",
+  "author": {
+    "login": "Balajitechlabs",
+    "id": 212744006
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 77,
+  "settings": 132,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Vivo",
+    "model": "V2513",
+    "android": "17",
+    "screen": "1080x2392"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
