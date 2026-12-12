@@ -1,0 +1,29 @@
+{
+  "id": "tobi-s-island-configuration-20",
+  "title": "Tobi's Island configuration",
+  "description": "Duo needed",
+  "author": {
+    "login": "tob-i-sch",
+    "id": 368365741
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 164,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 7",
+    "android": "17",
+    "screen": "1080x2400"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
