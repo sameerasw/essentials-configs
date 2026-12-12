@@ -10,9 +10,11 @@
   "feature": "Island",
   "appVersionName": "22.1-beta.3",
   "appVersionCode": 76,
+  "settings": 12,
   "sections": [
     "visuals"
   ],
+  "device": null,
   "displays": [],
   "preview": null
 }

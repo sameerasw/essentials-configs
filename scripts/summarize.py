@@ -9,6 +9,25 @@ from pathlib import Path
 import gallery
 
 
+FEATURE_LABELS = {"Island": "island", "Duo": "duo", "Statusbar icons": "status bar"}
+MANAGED_LABELS = {*FEATURE_LABELS.values(), "device specific", "has preview", "needs changes"}
+
+
+def labels_for(meta):
+    labels = {FEATURE_LABELS[meta["feature"]]}
+    if "device" in meta["sections"]:
+        labels.add("device specific")
+    if meta["preview"]:
+        labels.add("has preview")
+    return labels
+
+
+def device_text(device):
+    name = " ".join(device[k] for k in ("brand", "model") if k in device)
+    android = f"Android {device['android']}" if "android" in device else ""
+    return ", ".join(part for part in (name, android, device.get("screen", "")) if part)
+
+
 def plain(text):
     """Keeps text inert in Markdown: no mentions, links, HTML or formatting."""
     return re.sub(r"([\\`*_{}\[\]()#+!|<>~@:&])", lambda m: f"&#{ord(m.group())};", text)
@@ -35,7 +54,8 @@ def pull_request(folder, issue, repo, branch, skipped):
         "",
         f"- Feature: {meta['feature']}",
         f"- Made with: {plain(meta['appVersionName'])}",
-        f"- Settings: {len(config['data'])} in {', '.join(meta['sections'])}",
+        *([f"- Device: {plain(device_text(meta['device']))}"] if meta["device"] else []),
+        f"- Settings: {meta['settings']} in {', '.join(meta['sections'])}",
         f"- Left out as not shareable: {skipped}",
     ]
     if meta["displays"]:
@@ -73,12 +93,14 @@ def main():
     skipped = result.get("skipped")
     (args.bundle / "comment.md").write_text(comment(result), "utf-8")
     outputs = [f"ok={'true' if ok else 'false'}"]
+    labels = {"needs changes"}
     if ok:
         (folder,) = (args.bundle / "configs").iterdir()
-        gallery.check_entry(folder)
+        labels = labels_for(gallery.check_entry(folder))
         body = pull_request(folder, args.issue, args.repo, args.branch, skipped if type(skipped) is int else 0)
         (args.bundle / "pull.md").write_text(body, "utf-8")
         outputs.append(f"id={folder.name}")
+    outputs += [f"labels={','.join(sorted(labels))}", f"remove={','.join(sorted(MANAGED_LABELS - labels))}"]
     if path := os.environ.get("GITHUB_OUTPUT"):
         with open(path, "a", encoding="utf-8") as file:
             file.write("\n".join(outputs) + "\n")

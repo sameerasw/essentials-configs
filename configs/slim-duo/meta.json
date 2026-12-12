@@ -10,10 +10,12 @@
   "feature": "Duo",
   "appVersionName": "22.1-beta.3",
   "appVersionCode": 76,
+  "settings": 8,
   "sections": [
     "plugins",
     "visuals"
   ],
+  "device": null,
   "displays": [],
   "preview": null
 }

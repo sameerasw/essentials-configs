@@ -2,6 +2,8 @@ name: Report a config
 description: Report something broken, inappropriate or copied
 title: "[Report]: "
 labels: ["report"]
+type: Report
+assignees: ["sameerasw"]
 body:
   - type: input
     id: config

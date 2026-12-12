@@ -26,6 +26,7 @@ Configs are data, never code. Both this repository and the app accept only a fix
 
 - Gestures can only use harmless actions, such as toggling the flashlight or taking a screenshot. Opening apps, freezing apps and changing system settings are not allowed.
 - Lists of your installed apps are left out.
+- Configs published from the app include your phone model, Android version and screen size, so others can tell if they fit.
 - Previews are re-encoded, which removes location and other metadata.
 
 Found a way around this? See [SECURITY.md](SECURITY.md).
@@ -35,6 +36,7 @@ Found a way around this? See [SECURITY.md](SECURITY.md).
 | Path | Contents |
 | --- | --- |
 | `configs/<id>/` | One config: `config.json`, `meta.json` and an optional `preview.webp` |
+| `featured.json` | Configs shown first on the website |
 | `schema/settings.json` | Allowed settings and actions, exported from the app |
 | `scripts/` | Submission processing, and checks |
 

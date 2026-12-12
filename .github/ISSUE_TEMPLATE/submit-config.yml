@@ -2,6 +2,8 @@ name: Share a config
 description: Add your Island, Duo or status bar config to the gallery
 title: "[Config]: "
 labels: ["submission"]
+type: Config
+assignees: ["sameerasw"]
 body:
   - type: markdown
     attributes:

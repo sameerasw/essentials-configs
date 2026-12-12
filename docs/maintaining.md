@@ -2,12 +2,9 @@
 
 ## One-time setup
 
-After the first push, create the labels. Submissions are ignored without the `submission` label.
+The workflow uses these labels: `submission`, `report`, `island`, `duo`, `status bar`, `device specific`, `has preview` and `needs changes`. Keep their names, or update `scripts/summarize.py`.
 
-```bash
-gh label create submission --repo sameerasw/essentials-configs --color 1D76DB
-gh label create report --repo sameerasw/essentials-configs --color D93F0B
-```
+It also sets the `Config` issue type if your account has one, and the report form uses `Report`. Issue types are shared by all your repositories. Pull requests can't have types, so they get the labels.
 
 Allow the workflow to open pull requests, while keeping its default access read-only:
 
@@ -29,9 +26,17 @@ GitHub doesn't run the Validate workflow on pull requests opened by another work
 
 To reject a submission, close both the pull request and the issue.
 
+## Feature a config
+
+Add its id to [`featured.json`](../featured.json). Featured configs come first on the website, in the order listed. The rest follow, newest first.
+
+```json
+["glass-island", "slim-duo"]
+```
+
 ## Take a config down
 
-Delete its folder in `configs` and push. It disappears from the website after the next build, but stays in Git history and in copies people downloaded.
+Delete its folder in `configs`, remove its id from `featured.json` if it's there, and push. It disappears from the website after the next build, but stays in Git history and in copies people downloaded.
 
 ## Update the allowed settings
 

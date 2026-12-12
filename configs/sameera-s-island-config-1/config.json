@@ -5,6 +5,11 @@
   "appVersionName": "22.1-beta.3",
   "appVersionCode": 76,
   "createdAt": "2026-12-12T10:02:05Z",
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro",
+    "screen": "960x2142"
+  },
   "sections": [
     "device",
     "interactions",

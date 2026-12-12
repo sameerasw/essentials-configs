@@ -10,6 +10,7 @@
   "feature": "Island",
   "appVersionName": "22.1-beta.3",
   "appVersionCode": 76,
+  "settings": 231,
   "sections": [
     "device",
     "interactions",
@@ -18,6 +19,11 @@
     "timing",
     "visuals"
   ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro",
+    "screen": "960x2142"
+  },
   "displays": [
     "1084x2412",
     "960x2142"

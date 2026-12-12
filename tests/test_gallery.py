@@ -78,6 +78,14 @@ class ConfigTest(unittest.TestCase):
         clean, _ = gallery.normalize_config(config({"island_camera_size@1080x2400@portrait": 1.5}))
         self.assertEqual(clean["sections"], ["device"])
 
+    def test_device_details(self):
+        device = {"brand": "Google", "model": "Pixel 9 Pro", "android": "17", "screen": "960x2142", "serial": "123"}
+        clean, _ = gallery.normalize_config(config({"island_show_media": True}, device=device))
+        self.assertEqual(clean["device"], {k: v for k, v in device.items() if k != "serial"})
+        for bad in (None, [], {"model": "<b>"}, {"model": "spam.com"}, {"android": 17}, {"screen": "big"}, {"brand": "x" * 41}):
+            clean, _ = gallery.normalize_config(config({"island_show_media": True}, device=bad))
+            self.assertNotIn("device", clean)
+
     def test_bad_files_are_rejected(self):
         for data in (b"", b"[", b"[" * 100_000, b'{"a":NaN}', b"\xff", b" " * 300_000, b"1" * 5000):
             with self.assertRaises(gallery.Invalid):
@@ -131,7 +139,7 @@ class SubmissionTest(unittest.TestCase):
         return submission.process(issue, out, fetch=lambda url, limit, label: files[url]), out
 
     def test_valid_submission(self):
-        files = {CONFIG_URL: json.dumps(config({"duo_tap_action": '{"type":"ToggleMute"}', "duo_enabled": True}, "Duo")).encode(), IMAGE_URL: picture("PNG")}
+        files = {CONFIG_URL: json.dumps(config({"duo_tap_action": '{"type":"ToggleMute"}', "duo_enabled": True}, "Duo", device={"brand": "Google", "model": "Pixel 9", "android": "17"})).encode(), IMAGE_URL: picture("PNG")}
         result, out = self.run_issue(issue(title="Hi @team <b>", image=f'<img src="{IMAGE_URL}" />'), files)
         self.assertEqual(result, {"ok": True, "errors": [], "skipped": 1})
         folder = out / "configs" / "hi-team-b-12"
@@ -141,6 +149,8 @@ class SubmissionTest(unittest.TestCase):
         self.assertNotIn("@team", body)
         self.assertNotIn("<b>", body)
         self.assertIn("`duo_tap_action` runs `ToggleMute`", body)
+        self.assertIn("- Device: Google Pixel 9, Android 17", body)
+        self.assertEqual(summarize.labels_for(meta), {"duo", "has preview"})
 
     def test_app_submission(self):
         def embed(data):

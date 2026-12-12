@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIGS = ROOT / "configs"
+FEATURED = ROOT / "featured.json"
 SCHEMA = json.loads((ROOT / "schema" / "settings.json").read_text("utf-8"))
 
 MAX_KEYS = 600
@@ -23,6 +24,12 @@ VERSION_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+-]{0,31}")
 TIMESTAMP_RE = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 DATE_RE = re.compile(r"\d{4}-\d\d-\d\d")
 COLOR_RE = re.compile(r"#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})")
+DEVICE_RULES = {
+    "brand": re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+()/&'-]{0,39}"),
+    "model": re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+()/&'-]{0,39}"),
+    "android": re.compile(r"[0-9]{1,2}(?:\.[0-9]{1,2}){0,2}"),
+    "screen": re.compile(r"[0-9]{3,5}x[0-9]{3,5}"),
+}
 SUFFIX_RE = re.compile(SCHEMA["displaySuffix"].strip("^$"))
 LINK_RE = re.compile(r"https?:|www\.|\b[a-z0-9-]+\.(?:com|net|org|io|me|gg|app|dev|xyz|link|ly)\b", re.I)
 WEBP_CHUNKS = {b"VP8 ", b"VP8L", b"VP8X", b"ANIM", b"ANMF", b"ALPH"}
@@ -105,6 +112,18 @@ def _rule_for(key, settings):
     return settings.get(base), suffix
 
 
+def clean_device(raw):
+    """Keeps only well-formed device details, as they are shown on the website."""
+    if not isinstance(raw, dict):
+        return None
+    device = {
+        name: raw[name]
+        for name, pattern in DEVICE_RULES.items()
+        if isinstance(raw.get(name), str) and pattern.fullmatch(raw[name]) and not LINK_RE.search(raw[name])
+    }
+    return device or None
+
+
 def normalize_config(raw):
     """Rebuilds a config from known settings only. Returns it with the number of entries left out."""
     if not isinstance(raw, dict) or raw.get("format") != SCHEMA["format"]:
@@ -138,6 +157,7 @@ def normalize_config(raw):
         raise Invalid("The config has no settings that can be shared.")
 
     created = raw.get("createdAt")
+    device = clean_device(raw.get("device"))
     return {
         "format": SCHEMA["format"],
         "schema": raw["schema"],
@@ -145,6 +165,7 @@ def normalize_config(raw):
         "appVersionName": version_name,
         "appVersionCode": version_code,
         "createdAt": created if isinstance(created, str) and TIMESTAMP_RE.fullmatch(created) else "",
+        **({"device": device} if device else {}),
         "sections": sorted(sections),
         "data": clean,
     }, skipped
@@ -183,7 +204,9 @@ def make_meta(entry_id, title, description, author, added_at, config, has_previe
         "feature": config["feature"],
         "appVersionName": config["appVersionName"],
         "appVersionCode": config["appVersionCode"],
+        "settings": len(config["data"]),
         "sections": config["sections"],
+        "device": config.get("device"),
         "displays": sorted(displays),
         "preview": "preview.webp" if has_preview else None,
     }
@@ -254,3 +277,14 @@ def check_entry(folder):
     if dump_json(expected) != files["meta.json"]:
         raise Invalid("meta.json does not match the config. Run scripts/validate.py --fix.")
     return expected
+
+
+def check_featured(ids):
+    """Checks the list of configs shown first, in that order."""
+    featured = parse_json(FEATURED.read_bytes())
+    if not isinstance(featured, list) or not all(isinstance(i, str) for i in featured):
+        raise Invalid("featured.json must be a list of config ids.")
+    if len(set(featured)) != len(featured):
+        raise Invalid("featured.json lists a config twice.")
+    if missing := [i for i in featured if i not in ids]:
+        raise Invalid(f"featured.json lists configs that don't exist: {', '.join(missing)}")

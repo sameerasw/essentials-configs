@@ -50,6 +50,7 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
       AUTHOR_ID: ${{ github.event.issue.user.id }}
       BRANCH: submission/${{ github.event.issue.number }}
+      OWNER: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -66,6 +67,8 @@ jobs:
       - if: steps.summary.outputs.ok == 'true'
         env:
           ID: ${{ steps.summary.outputs.id }}
+          LABELS: ${{ steps.summary.outputs.labels }}
+          REMOVE: ${{ steps.summary.outputs.remove }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -78,7 +81,14 @@ jobs:
           if [ -n "$pr" ]; then
             gh pr edit "$pr" --title "Add config $ID" --body-file bundle/pull.md
           else
-            gh pr create --base main --head "$BRANCH" --title "Add config $ID" --body-file bundle/pull.md
+            pr=$(gh pr create --base main --head "$BRANCH" --title "Add config $ID" --body-file bundle/pull.md)
           fi
-      - run: gh issue edit "$ISSUE" --add-label submission
+          gh pr edit "$pr" --add-assignee "$OWNER" --add-label "submission,$LABELS" --remove-label "$REMOVE" ||
+            echo "::warning::The pull request couldn't be labelled."
       - run: gh issue comment "$ISSUE" --edit-last --create-if-none --body-file bundle/comment.md
+      - env:
+          LABELS: ${{ steps.summary.outputs.labels }}
+          REMOVE: ${{ steps.summary.outputs.remove }}
+        run: |
+          gh issue edit "$ISSUE" --add-assignee "$OWNER" --add-label "submission,$LABELS" --remove-label "$REMOVE"
+          gh issue edit "$ISSUE" --type Config || echo "::warning::The Config issue type doesn't exist yet."

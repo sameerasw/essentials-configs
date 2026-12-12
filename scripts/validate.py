@@ -41,6 +41,12 @@ def main():
         except gallery.Invalid as error:
             failed = True
             print(f"{folder.name!r}: {error}", file=sys.stderr)
+    if args.root == gallery.CONFIGS:
+        try:
+            gallery.check_featured({folder.name for folder in folders})
+        except gallery.Invalid as error:
+            failed = True
+            print(error, file=sys.stderr)
     if args.issue is not None and len(folders) != 1:
         failed = True
         print("Expected exactly one config.", file=sys.stderr)
