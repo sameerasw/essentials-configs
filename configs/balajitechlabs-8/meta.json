@@ -1,0 +1,32 @@
+{
+  "id": "balajitechlabs-8",
+  "title": "Balajitechlabs",
+  "description": "(｡♡‿♡｡)",
+  "author": {
+    "login": "Balajitechlabs",
+    "id": 212744006
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 77,
+  "settings": 158,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Vivo",
+    "model": "V2513",
+    "android": "17",
+    "screen": "1080x2392"
+  },
+  "displays": [
+    "1080x2392"
+  ],
+  "preview": null
+}
