@@ -1,0 +1,26 @@
+{
+  "id": "sameera-s-island-config-1",
+  "title": "Sameera's Island Config",
+  "description": "Sharing my own config with most if not all the features and plugins enabled from a Pixel 9 Pro.",
+  "author": {
+    "login": "sameerasw",
+    "id": 68902530
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "displays": [
+    "1084x2412",
+    "960x2142"
+  ],
+  "preview": "preview.webp"
+}
