@@ -1,0 +1,28 @@
+{
+  "id": "kr-s-duo-config-16",
+  "title": "KR's Duo Config",
+  "description": "for iQoo 12",
+  "author": {
+    "login": "thekrdev",
+    "id": 185527009
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Duo",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 43,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Vivo",
+    "model": "I2220",
+    "android": "17",
+    "screen": "1260x2800"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
