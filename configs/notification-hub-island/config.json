@@ -1,0 +1,45 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Island",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "createdAt": "2026-12-12T00:00:00Z",
+  "sections": [
+    "plugins"
+  ],
+  "data": {
+    "island_notif_hub": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_chat_pictures": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_group": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_icons": {
+      "type": "Int",
+      "value": 0
+    },
+    "island_notif_hub_order": {
+      "type": "String",
+      "value": "priority"
+    },
+    "island_notif_hub_overflow": {
+      "type": "String",
+      "value": "Number"
+    },
+    "island_notif_hub_silent": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_notifications": {
+      "type": "Boolean",
+      "value": true
+    }
+  }
+}

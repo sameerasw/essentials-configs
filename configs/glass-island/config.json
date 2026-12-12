@@ -1,0 +1,61 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Island",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "createdAt": "2026-12-12T00:00:00Z",
+  "sections": [
+    "visuals"
+  ],
+  "data": {
+    "island_backdrop_blur": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_backdrop_blur_radius": {
+      "type": "Float",
+      "value": 60.0
+    },
+    "island_border_outline_color": {
+      "type": "String",
+      "value": "#40FFFFFF"
+    },
+    "island_border_outline_dynamic": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_border_outline_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_border_outline_thickness": {
+      "type": "Float",
+      "value": 1.0
+    },
+    "island_glow_dynamic": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_glow_intensity": {
+      "type": "Float",
+      "value": 0.8
+    },
+    "island_progressive_blur": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_glow": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_transparency": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_transparency_intensity": {
+      "type": "Float",
+      "value": 1.5
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "tidy-status-bar",
+  "title": "Tidy Status Bar",
+  "description": "Hides icons you rarely need, such as NFC, cast and sync, and always shows the battery percentage.",
+  "author": {
+    "login": "sameerasw",
+    "id": 68902530
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Statusbar icons",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "sections": [
+    "clock_battery",
+    "icons"
+  ],
+  "displays": [],
+  "preview": null
+}

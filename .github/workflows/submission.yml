@@ -1,0 +1,80 @@
+name: Submission
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Handles untrusted files, so it gets no write access and no secrets
+  process:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python scripts/submission.py "$GITHUB_EVENT_PATH" bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle
+          path: bundle
+          retention-days: 7
+
+  # Never opens the original files, only the cleaned bundle, which it checks again
+  publish:
+    needs: process
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      AUTHOR_ID: ${{ github.event.issue.user.id }}
+      BRANCH: submission/${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle
+          path: bundle
+      - id: summary
+        run: python scripts/summarize.py bundle --issue "$ISSUE" --repo "$GITHUB_REPOSITORY" --branch "$BRANCH"
+      - if: steps.summary.outputs.ok == 'true'
+        run: python scripts/validate.py --root bundle/configs --issue "$ISSUE" --author-id "$AUTHOR_ID"
+      - if: steps.summary.outputs.ok == 'true'
+        env:
+          ID: ${{ steps.summary.outputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          cp -R "bundle/configs/$ID" configs/
+          git add "configs/$ID"
+          git commit -m "Add config $ID"
+          git push --force origin "$BRANCH"
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "Add config $ID" --body-file bundle/pull.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "Add config $ID" --body-file bundle/pull.md
+          fi
+      - run: gh issue comment "$ISSUE" --edit-last --create-if-none --body-file bundle/comment.md

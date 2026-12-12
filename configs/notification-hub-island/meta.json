@@ -1,0 +1,18 @@
+{
+  "id": "notification-hub-island",
+  "title": "Notification Hub Island",
+  "description": "Keeps your notifications in the Island, grouped by app with the important ones first.",
+  "author": {
+    "login": "sameerasw",
+    "id": 68902530
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "sections": [
+    "plugins"
+  ],
+  "displays": [],
+  "preview": null
+}

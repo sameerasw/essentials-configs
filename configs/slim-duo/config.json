@@ -1,0 +1,46 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Duo",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "createdAt": "2026-12-12T00:00:00Z",
+  "sections": [
+    "plugins",
+    "visuals"
+  ],
+  "data": {
+    "duo_arc_thickness": {
+      "type": "Float",
+      "value": 2.5
+    },
+    "duo_dot_size": {
+      "type": "Float",
+      "value": 3.0
+    },
+    "duo_outline_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_rotate_album_art": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_battery_percentage": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_media": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_use_material_you": {
+      "type": "Boolean",
+      "value": true
+    }
+  }
+}

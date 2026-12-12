@@ -1,0 +1,167 @@
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from PIL import Image
+
+import build_index
+import gallery
+import preview
+import submission
+import summarize
+
+CONFIG_URL = "https://github.com/user-attachments/files/123/island.essentials.json"
+IMAGE_URL = "https://github.com/user-attachments/assets/00000000-0000-0000-0000-000000000000"
+
+
+def config(settings, feature="Island", **extra):
+    entries = {key: {"type": "x", "value": value} for key, value in settings.items()}
+    base = {"format": "essentials-config", "schema": 1, "feature": feature, "appVersionName": "22.1", "appVersionCode": 76}
+    return {**base, "createdAt": "2026-01-01T00:00:00Z", "data": entries, **extra}
+
+
+def values(data, feature="Island"):
+    clean, skipped = gallery.normalize_config(config(data, feature))
+    return {key: entry["value"] for key, entry in clean["data"].items()}, skipped
+
+
+def picture(kind, **options):
+    out = io.BytesIO()
+    frames = [Image.new("RGB", (1200, 800), color) for color in ("red", "green", "blue")]
+    if kind == "GIF":
+        frames[0].save(out, "GIF", save_all=True, append_images=frames[1:], duration=80)
+    else:
+        frames[0].save(out, kind, **options)
+    return out.getvalue()
+
+
+def issue(title="Calm: Island!", description="Nice and quiet", config_text=f"[island.json]({CONFIG_URL})", image="_No response_"):
+    body = f"### Title\n\n{title}\n\n### Description\n\n{description}\n\n### Config file\n\n{config_text}\n\n### Preview\n\n{image}\n\n### Before you submit\n\n- [x] ok"
+    return {"number": 12, "body": body, "created_at": "2026-12-12T10:00:00Z", "user": {"login": "someone", "id": 5}}
+
+
+class ConfigTest(unittest.TestCase):
+    def test_numbers_are_clamped(self):
+        clean, _ = values({"island_camera_size": 1e300, "island_peek_width": 0, "island_max_items": 99})
+        self.assertEqual(clean, {"island_camera_size": 2.0, "island_peek_width": 0.0, "island_max_items": 6})
+
+    def test_unknown_private_and_mistyped_settings_are_left_out(self):
+        clean, skipped = values(
+            {
+                "island_show_media": True,
+                "island_enabled": True,
+                "island_providers_hidden": '["com.example"]',
+                "island_show_calls": "true",
+                "island_camera_size": True,
+                "island_camera_size@evil": 1,
+                "island_made_up": 1,
+            }
+        )
+        self.assertEqual((clean, skipped), ({"island_show_media": True}, 6))
+
+    def test_package_names_are_removed_from_lists(self):
+        clean, _ = values({"island_priority_order": "media,provider:com.example,time"})
+        self.assertEqual(clean["island_priority_order"], "media,time")
+
+    def test_only_harmless_actions_are_kept(self):
+        shell = json.dumps({"type": "CustomSettings", "entries": [{"key": "x", "value": "1;id"}]})
+        clean, skipped = values({"duo_tap_action": '{"type":"ToggleFlashlight","extra":1}', "duo_long_press_action": shell}, "Duo")
+        self.assertEqual((clean, skipped), ({"duo_tap_action": '{"type":"ToggleFlashlight"}'}, 1))
+
+    def test_display_settings(self):
+        clean, _ = gallery.normalize_config(config({"island_camera_size@1080x2400@portrait": 1.5}))
+        self.assertEqual(clean["sections"], ["device"])
+
+    def test_bad_files_are_rejected(self):
+        for data in (b"", b"[", b"[" * 100_000, b'{"a":NaN}', b"\xff", b" " * 300_000, b"1" * 5000):
+            with self.assertRaises(gallery.Invalid):
+                gallery.normalize_config(gallery.parse_json(data))
+        for extra in ({"feature": "DIY"}, {"feature": []}, {"schema": 2}, {"schema": True}, {"data": {}}, {"appVersionName": "<b>"}):
+            with self.assertRaises(gallery.Invalid):
+                gallery.normalize_config(config({"island_show_media": True}, **extra))
+
+    def test_huge_integers_do_not_crash(self):
+        with self.assertRaises(gallery.Invalid):
+            gallery.normalize_config(config({"island_camera_size": 10**4000}))
+
+    def test_ids(self):
+        self.assertEqual(gallery.make_id("../Café  Island/", 7), "cafe-island-7")
+        self.assertEqual(gallery.make_id("ස්තූතියි", 7), "config-7")
+
+    def test_text(self):
+        self.assertEqual(gallery.clean_text(" a‮\n b\x00 ", "T", 60), "a b")
+        for bad in ("", "​", "x" * 61, "see https://example", "visit spam.com"):
+            with self.assertRaises(gallery.Invalid):
+                gallery.clean_text(bad, "T", 60)
+
+
+class PreviewTest(unittest.TestCase):
+    def test_metadata_is_removed(self):
+        exif = Image.Exif()
+        exif[0x010E] = "secret place"
+        data = picture("JPEG", exif=exif)
+        self.assertIn(b"secret place", data)
+        self.assertNotIn(b"secret place", preview.convert(data))
+
+    def test_gif_stays_animated(self):
+        with Image.open(io.BytesIO(preview.convert(picture("GIF")))) as image:
+            self.assertEqual((image.format, image.n_frames, max(image.size)), ("WEBP", 3, 640))
+
+    def test_other_files_are_rejected(self):
+        for data in (b"", b"<svg/>", picture("BMP")):
+            with self.assertRaises(gallery.Invalid):
+                preview.convert(data)
+
+    def test_hidden_data_is_rejected(self):
+        with self.assertRaises(gallery.Invalid):
+            gallery.check_webp(preview.convert(picture("PNG")) + b"PK")
+
+
+class SubmissionTest(unittest.TestCase):
+    def run_issue(self, issue, files):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        out = Path(folder.name)
+        return submission.process(issue, out, fetch=lambda url, limit, label: files[url]), out
+
+    def test_valid_submission(self):
+        files = {CONFIG_URL: json.dumps(config({"duo_tap_action": '{"type":"ToggleMute"}', "duo_enabled": True}, "Duo")).encode(), IMAGE_URL: picture("PNG")}
+        result, out = self.run_issue(issue(title="Hi @team <b>", image=f'<img src="{IMAGE_URL}" />'), files)
+        self.assertEqual(result, {"ok": True, "errors": [], "skipped": 1})
+        folder = out / "configs" / "hi-team-b-12"
+        meta = gallery.check_entry(folder)
+        self.assertEqual((meta["author"], meta["preview"]), ({"login": "someone", "id": 5}, "preview.webp"))
+        body = summarize.pull_request(folder, 12, "o/r", "submission/12", 1)
+        self.assertNotIn("@team", body)
+        self.assertNotIn("<b>", body)
+        self.assertIn("`duo_tap_action` runs `ToggleMute`", body)
+        self.assertEqual(build_index.build(out / "dist", out / "configs"), 1)
+
+    def test_errors_are_collected(self):
+        result, out = self.run_issue(issue(title="_No response_", config_text="http://evil.example/x.json"), {})
+        self.assertFalse(result["ok"])
+        self.assertEqual(len(result["errors"]), 2)
+        self.assertFalse((out / "configs").exists())
+        self.assertIn("Edit the issue", summarize.comment(result))
+
+    def test_redirects_stay_on_github_storage(self):
+        handler = submission.StorageRedirects()
+        for url in ("http://objects.githubusercontent.com/x", "https://evil.com/", "https://githubusercontent.com.evil.com/"):
+            with self.assertRaises(gallery.Invalid):
+                handler.redirect_request(None, None, 302, "", {}, url)
+
+    def test_published_entry_must_be_clean(self):
+        _, out = self.run_issue(issue(), {CONFIG_URL: json.dumps(config({"island_show_media": True})).encode()})
+        folder = next((out / "configs").iterdir())
+        (folder / "run.sh").write_text("id")
+        with self.assertRaises(gallery.Invalid):
+            gallery.check_entry(folder)
+
+
+if __name__ == "__main__":
+    unittest.main()

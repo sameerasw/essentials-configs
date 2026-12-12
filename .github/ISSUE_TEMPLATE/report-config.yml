@@ -1,0 +1,28 @@
+name: Report a config
+description: Report something broken, inappropriate or copied
+title: "[Report]: "
+labels: ["report"]
+body:
+  - type: input
+    id: config
+    attributes:
+      label: Config
+      description: Its name or id.
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - It doesn't work as described
+        - Inappropriate title, description or preview
+        - It's my work, shared without permission
+        - Please remove my config
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

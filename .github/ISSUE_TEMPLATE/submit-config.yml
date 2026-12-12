@@ -1,0 +1,47 @@
+name: Share a config
+description: Add your Island, Duo or status bar config to the gallery
+title: "[Config]: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In Essentials, open the feature's help sheet, share or save its config, then upload that file here. Your GitHub username is shown next to the config.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Up to 60 characters.
+      placeholder: Calm Island
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What makes it nice, and anything people should know. Plain text, up to 500 characters, no links.
+  - type: upload
+    id: config
+    attributes:
+      label: Config file
+      description: The .essentials.json file saved from the app.
+    validations:
+      required: true
+      accept: ".json"
+  - type: upload
+    id: preview
+    attributes:
+      label: Preview
+      description: One optional screenshot or GIF, up to 10 MB. Please hide names, messages and other personal details first.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.webp,.gif"
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I made this config and preview, or have the right to share them, and release them under CC0 1.0.
+          required: true
+        - label: The preview shows no private information.
+          required: true
