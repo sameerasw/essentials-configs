@@ -1,0 +1,32 @@
+{
+  "id": "kr-s-island-config-14",
+  "title": "KR's Island Config",
+  "description": "for iQoo 12",
+  "author": {
+    "login": "thekrdev",
+    "id": 185527009
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 195,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Vivo",
+    "model": "I2220",
+    "android": "17",
+    "screen": "1260x2800"
+  },
+  "displays": [
+    "1260x2800"
+  ],
+  "preview": "preview.webp"
+}
