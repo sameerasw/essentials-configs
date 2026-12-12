@@ -18,11 +18,15 @@ Turn on private vulnerability reporting, which SECURITY.md links to:
 gh api -X PUT repos/sameerasw/essentials-configs/private-vulnerability-reporting
 ```
 
+## Changes to main
+
+The `Checks must pass` ruleset blocks anything on `main` that hasn't passed the `validate` check, for everyone. Commits can't be pushed straight to `main`, so make changes on a branch and open a pull request. If the `validate` job is renamed, update the ruleset too, or nothing can be merged.
+
 ## Review a submission
 
 The checks cover the settings. Read the title and description, look at the preview, and check the gestures listed in the pull request. Merging publishes the config and closes the issue.
 
-GitHub doesn't run the Validate workflow on pull requests opened by another workflow. Submissions are checked before the pull request exists, and again on `main` after merging.
+GitHub holds the checks on pull requests opened by another workflow. Select **Approve workflows to run** on the pull request, then merge once `validate` passes.
 
 To reject a submission, close both the pull request and the issue.
 
@@ -36,7 +40,7 @@ Add its id to [`featured.json`](../featured.json). Featured configs come first o
 
 ## Take a config down
 
-Delete its folder in `configs`, remove its id from `featured.json` if it's there, and push. It disappears from the website after the next build, but stays in Git history and in copies people downloaded.
+Delete its folder in `configs`, remove its id from `featured.json` if it's there, and merge the change. It disappears from the website after the next build, but stays in Git history and in copies people downloaded.
 
 ## Update the allowed settings
 
