@@ -1,0 +1,31 @@
+{
+  "id": "sameera-s-duo-config-6",
+  "title": "Sameera's Duo Config",
+  "description": "My minimal Duo config and layout made on Pixel 9 Pro.",
+  "author": {
+    "login": "sameerasw",
+    "id": 68902530
+  },
+  "addedAt": "2026-12-12",
+  "feature": "Duo",
+  "appVersionName": "22.1-beta.3",
+  "appVersionCode": 76,
+  "settings": 47,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro",
+    "android": "17",
+    "screen": "960x2142"
+  },
+  "displays": [
+    "960x2142"
+  ],
+  "preview": "preview.webp"
+}
