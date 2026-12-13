@@ -45,6 +45,7 @@ jobs:
       ok: ${{ steps.summary.outputs.ok }}
       new_pull: ${{ steps.pull.outputs.new }}
     permissions:
+      actions: write
       contents: write
       issues: write
       pull-requests: write
@@ -92,6 +93,8 @@ jobs:
           fi
           gh pr edit "$pr" --add-assignee "$OWNER" --add-label "submission,$LABELS" --remove-label "$REMOVE" ||
             echo "::warning::The pull request couldn't be labelled."
+      - if: steps.summary.outputs.ok == 'true'
+        run: gh workflow run validate.yml --ref "$BRANCH" || echo "::warning::The checks couldn't be started."
       - run: gh issue comment "$ISSUE" --edit-last --create-if-none --body-file bundle/comment.md
       - env:
           LABELS: ${{ steps.summary.outputs.labels }}

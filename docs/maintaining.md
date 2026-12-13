@@ -52,7 +52,7 @@ To change the threshold, set a number from 1 to 100. It applies from the next su
 gh variable set DUPLICATE_PERCENT --repo sameerasw/essentials-configs --body 85
 ```
 
-GitHub holds the checks on pull requests opened by another workflow. Select **Approve workflows to run** on the pull request, then merge once `validate` passes.
+The Submission workflow starts the `validate` check on each submission branch, so merge once it passes. GitHub may still offer **Approve workflows to run** on the pull request, which you can ignore: it holds the duplicate runs for pull requests opened by another workflow.
 
 To reject a submission, close both the pull request and the issue.
 
