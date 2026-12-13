@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the Submission workflow, as GitHub holds the pull_request run on pull requests it opens
+  workflow_dispatch:
 
 permissions:
   contents: read
