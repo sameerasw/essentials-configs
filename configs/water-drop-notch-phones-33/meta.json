@@ -1,0 +1,29 @@
+{
+  "id": "water-drop-notch-phones-33",
+  "title": "Water drop notch phones",
+  "description": "also uses dynamic colors depending on your phone (and mostly for low end phones ;-;)",
+  "author": {
+    "login": "PHANTOM171256",
+    "id": 219698988
+  },
+  "addedAt": "2026-12-13",
+  "feature": "Island",
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 138,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Realme",
+    "model": "RMX3834",
+    "android": "15",
+    "screen": "720x1600"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
