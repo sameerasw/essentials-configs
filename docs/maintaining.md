@@ -44,7 +44,13 @@ The `Checks must pass` ruleset blocks anything on `main` that hasn't passed the 
 
 The checks cover the settings. Read the title and description, look at the preview, and check the gestures listed in the pull request. Merging publishes the config and closes the issue.
 
-Each submission is compared with the published configs for the same feature, and the pull request names the closest one. At 90% or more it gets a warning and the `possible duplicate` label. Nothing is blocked. The percentage is the share of settings with the same value, ignoring per-screen ones. Open submissions aren't compared with each other.
+Each submission is compared with the published configs for the same feature, and the pull request names the closest one. At 80% or more, or whatever the `DUPLICATE_PERCENT` repository variable says, it gets a warning and the `possible duplicate` label. Nothing is blocked. The percentage is the share of settings with the same value, ignoring per-screen ones. Open submissions aren't compared with each other.
+
+To change the threshold, set a number from 1 to 100. It applies from the next submission, with no commit needed:
+
+```bash
+gh variable set DUPLICATE_PERCENT --repo sameerasw/essentials-configs --body 85
+```
 
 GitHub holds the checks on pull requests opened by another workflow. Select **Approve workflows to run** on the pull request, then merge once `validate` passes.
 

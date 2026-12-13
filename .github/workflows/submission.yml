@@ -54,6 +54,7 @@ jobs:
       AUTHOR_ID: ${{ github.event.issue.user.id }}
       BRANCH: submission/${{ github.event.issue.number }}
       OWNER: ${{ github.repository_owner }}
+      DUPLICATE_PERCENT: ${{ vars.DUPLICATE_PERCENT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -123,4 +124,5 @@ jobs:
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001653455300' }}
           TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID || '71370' }}
           PULL: ${{ needs.publish.outputs.new_pull }}
+          DUPLICATE_PERCENT: ${{ vars.DUPLICATE_PERCENT }}
         run: python scripts/notify.py --bundle bundle ${PULL:+--pull "$PULL"}

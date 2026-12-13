@@ -15,7 +15,7 @@ MANAGED_LABELS = {*FEATURE_LABELS.values(), "device specific", "has preview", "n
 
 
 def is_duplicate(similar):
-    return similar is not None and similar[0] >= gallery.DUPLICATE_PERCENT
+    return similar is not None and similar[0] >= gallery.duplicate_percent()
 
 
 def labels_for(meta, similar=None):

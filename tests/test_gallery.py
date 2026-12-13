@@ -2,10 +2,12 @@ import base64
 import gzip
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -126,6 +128,11 @@ class SimilarityTest(unittest.TestCase):
         self.assertEqual(gallery.similarity(self.clean(), same), 100)
         self.assertEqual(gallery.similarity(self.clean(), self.clean(island_show_media=False)), 75)
 
+    def test_threshold_comes_from_the_variable(self):
+        for value, expected in (("", 80), ("95", 95), (" 70% ", 70), ("0", 80), ("101", 80), ("high", 80)):
+            with mock.patch.dict(os.environ, {"DUPLICATE_PERCENT": value}):
+                self.assertEqual(gallery.duplicate_percent(), expected, value)
+
     def test_closest_config_is_found_and_flagged(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -138,7 +145,7 @@ class SimilarityTest(unittest.TestCase):
         self.assertEqual((similar[0], similar[1]["id"]), (100, "twin-2"))
         meta = {"feature": "Island", "sections": [], "preview": None}
         self.assertIn("possible duplicate", summarize.labels_for(meta, similar))
-        self.assertNotIn("possible duplicate", summarize.labels_for(meta, (89, similar[1])))
+        self.assertNotIn("possible duplicate", summarize.labels_for(meta, (79, similar[1])))
         self.assertNotIn("@team", notify.similar_line(similar))
         self.assertIsNone(gallery.most_similar({"feature": "Duo", "data": {}}, "x", root))
 
