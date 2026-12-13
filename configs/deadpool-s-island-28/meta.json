@@ -1,0 +1,32 @@
+{
+  "id": "deadpool-s-island-28",
+  "title": "Deadpool's Island 🤫",
+  "description": "For Nothing Phone 1 👾",
+  "author": {
+    "login": "Deadpool61",
+    "id": 63146122
+  },
+  "addedAt": "2026-12-13",
+  "feature": "Island",
+  "appVersionName": "22.2-beta.1",
+  "appVersionCode": 78,
+  "settings": 209,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Nothing",
+    "model": "A063",
+    "android": "15",
+    "screen": "1080x2400"
+  },
+  "displays": [
+    "1080x2400"
+  ],
+  "preview": "preview.webp"
+}
