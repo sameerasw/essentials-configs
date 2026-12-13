@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import re
 import struct
 import unicodedata
@@ -13,7 +14,7 @@ FEATURED = ROOT / "featured.json"
 SCHEMA = json.loads((ROOT / "schema" / "settings.json").read_text("utf-8"))
 
 GALLERY_URL = "https://sameerasw.com/essentials/configs"
-DUPLICATE_PERCENT = 90
+DEFAULT_DUPLICATE_PERCENT = 80
 MAX_KEYS = 600
 MAX_TITLE = 60
 MAX_DESCRIPTION = 500
@@ -308,6 +309,14 @@ def most_similar(config, entry_id, root=CONFIGS):
         if best is None or score > best[0]:
             best = score, parse_json((folder / "meta.json").read_bytes())
     return best
+
+
+def duplicate_percent():
+    """The DUPLICATE_PERCENT repository variable, or the default if it's unset or not from 1 to 100."""
+    value = os.environ.get("DUPLICATE_PERCENT", "").strip().removesuffix("%")
+    if re.fullmatch(r"[0-9]{1,3}", value) and 1 <= int(value) <= 100:
+        return int(value)
+    return DEFAULT_DUPLICATE_PERCENT
 
 
 def check_featured(ids):
