@@ -110,6 +110,39 @@ class ConfigTest(unittest.TestCase):
                 gallery.clean_text(bad, "T", 60)
 
 
+class SimilarityTest(unittest.TestCase):
+    SETTINGS = {
+        "island_show_media": True,
+        "island_show_calls": True,
+        "island_camera_size": 1.5,
+        "island_max_items": 3,
+    }
+
+    def clean(self, **changes):
+        return gallery.normalize_config(config({**self.SETTINGS, **changes}))[0]
+
+    def test_percentage(self):
+        same = self.clean(island_camera_size=1.501, **{"island_camera_size@1080x2400@portrait": 1.0})
+        self.assertEqual(gallery.similarity(self.clean(), same), 100)
+        self.assertEqual(gallery.similarity(self.clean(), self.clean(island_show_media=False)), 75)
+
+    def test_closest_config_is_found_and_flagged(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        for name, value in (("far-1", self.clean(island_show_media=False)), ("twin-2", self.clean()), ("mine-3", self.clean())):
+            (root / name).mkdir()
+            (root / name / "config.json").write_bytes(gallery.dump_json(value))
+            (root / name / "meta.json").write_bytes(gallery.dump_json({"id": name, "title": "@team"}))
+        similar = gallery.most_similar(self.clean(), "mine-3", root)
+        self.assertEqual((similar[0], similar[1]["id"]), (100, "twin-2"))
+        meta = {"feature": "Island", "sections": [], "preview": None}
+        self.assertIn("possible duplicate", summarize.labels_for(meta, similar))
+        self.assertNotIn("possible duplicate", summarize.labels_for(meta, (89, similar[1])))
+        self.assertNotIn("@team", notify.similar_line(similar))
+        self.assertIsNone(gallery.most_similar({"feature": "Duo", "data": {}}, "x", root))
+
+
 class PreviewTest(unittest.TestCase):
     def test_metadata_is_removed(self):
         exif = Image.Exif()
@@ -223,7 +256,8 @@ class NotifyTest(unittest.TestCase):
         meta["device"] = {"brand": "b" * 40, "model": "m" * 40, "android": "17", "screen": "10000x10000"}
         meta["author"]["login"] = "a" * 39
         meta["sections"] = ["device", "interactions", "placement", "plugins", "timing", "visuals"]
-        for text, _ in (notify.submission_message(meta, self.REPO, 13, 12), notify.published_message(meta, None)):
+        similar = 100, {"id": "x" * 64, "title": "T" * 60}
+        for text, _ in (notify.submission_message(meta, self.REPO, 13, 12, similar), notify.published_message(meta, None)):
             self.assertLessEqual(len(notify.re.sub(r"<[^>]+>", "", text)), 1024)
 
     def test_pictures(self):

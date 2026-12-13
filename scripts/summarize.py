@@ -10,11 +10,18 @@ import gallery
 
 
 FEATURE_LABELS = {"Island": "island", "Duo": "duo", "Statusbar icons": "status bar"}
-MANAGED_LABELS = {*FEATURE_LABELS.values(), "device specific", "has preview", "needs changes"}
+DUPLICATE_LABEL = "possible duplicate"
+MANAGED_LABELS = {*FEATURE_LABELS.values(), "device specific", "has preview", "needs changes", DUPLICATE_LABEL}
 
 
-def labels_for(meta):
+def is_duplicate(similar):
+    return similar is not None and similar[0] >= gallery.DUPLICATE_PERCENT
+
+
+def labels_for(meta, similar=None):
     labels = {FEATURE_LABELS[meta["feature"]]}
+    if is_duplicate(similar):
+        labels.add(DUPLICATE_LABEL)
     if "device" in meta["sections"]:
         labels.add("device specific")
     if meta["preview"]:
@@ -42,12 +49,16 @@ def action_names(config):
     ]
 
 
-def pull_request(folder, issue, repo, branch, skipped):
+def pull_request(folder, issue, repo, branch, skipped, similar=None):
     meta = json.loads((folder / "meta.json").read_text("utf-8"))
     config = json.loads((folder / "config.json").read_text("utf-8"))
+    closest = ""
+    if similar:
+        closest = f"[{plain(similar[1]['title'])}]({gallery.GALLERY_URL}/{similar[1]['id']}), {similar[0]}% the same"
     lines = [
         f"Closes #{issue}",
         "",
+        *(["> [!WARNING]", f"> This could be a duplicate of {closest}.", ""] if is_duplicate(similar) else []),
         f"**{plain(meta['title'])}** by {plain(meta['author']['login'])}",
         "",
         plain(meta["description"]) or "No description.",
@@ -57,6 +68,7 @@ def pull_request(folder, issue, repo, branch, skipped):
         *([f"- Device: {plain(device_text(meta['device']))}"] if meta["device"] else []),
         f"- Settings: {meta['settings']} in {', '.join(meta['sections'])}",
         f"- Left out as not shareable: {skipped}",
+        f"- Most similar: {closest or 'nothing to compare with yet'}",
     ]
     if meta["displays"]:
         lines.append(f"- Screens: {', '.join(meta['displays'])}")
@@ -96,8 +108,10 @@ def main():
     labels = {"needs changes"}
     if ok:
         (folder,) = (args.bundle / "configs").iterdir()
-        labels = labels_for(gallery.check_entry(folder))
-        body = pull_request(folder, args.issue, args.repo, args.branch, skipped if type(skipped) is int else 0)
+        meta = gallery.check_entry(folder)
+        similar = gallery.most_similar(gallery.parse_json((folder / "config.json").read_bytes()), meta["id"])
+        labels = labels_for(meta, similar)
+        body = pull_request(folder, args.issue, args.repo, args.branch, skipped if type(skipped) is int else 0, similar)
         (args.bundle / "pull.md").write_text(body, "utf-8")
         outputs.append(f"id={folder.name}")
     outputs += [f"labels={','.join(sorted(labels))}", f"remove={','.join(sorted(MANAGED_LABELS - labels))}"]

@@ -14,7 +14,6 @@ from pathlib import Path
 import gallery
 import summarize
 
-GALLERY_URL = "https://sameerasw.com/essentials/configs"
 FEATURE_NAMES = {"Island": "Island", "Duo": "Duo", "Statusbar icons": "Status bar icons"}
 MEDIA = {"telegram.jpg": ("sendPhoto", "photo", "image/jpeg"), "telegram.gif": ("sendAnimation", "animation", "image/gif")}
 BRANCH_RE = re.compile(r"submission/\d+")
@@ -52,10 +51,20 @@ def config_details(meta):
     return "\n".join(lines)
 
 
-def submission_message(meta, repo, pull, issue):
+def similar_line(similar):
+    if not similar:
+        return ""
+    percent, other = similar
+    closest = f"{link(f'{gallery.GALLERY_URL}/{other['id']}', other['title'])}, {percent}% the same"
+    if summarize.is_duplicate(similar):
+        return f"\n\n⚠️ <b>Possible duplicate</b> of {closest}"
+    return f"\n<b>Most similar:</b> {closest}"
+
+
+def submission_message(meta, repo, pull, issue, similar=None):
     url = f"https://github.com/{repo}"
     buttons = [button(f"Review PR #{pull}", f"{url}/pull/{pull}"), button(f"Issue #{issue}", f"{url}/issues/{issue}")]
-    return f"🎨 <b>New config submission</b>\n\n{config_details(meta)}", buttons
+    return f"🎨 <b>New config submission</b>\n\n{config_details(meta)}{similar_line(similar)}", buttons
 
 
 def failed_message(issue, repo):
@@ -66,7 +75,7 @@ def failed_message(issue, repo):
 
 def published_message(meta, pull_url):
     text = f"💜 <b>Config published</b>\n\n{config_details(meta)}\n\nIt shows up in the gallery in a few minutes."
-    buttons = [button("Open in gallery", f"{GALLERY_URL}/{meta['id']}")]
+    buttons = [button("Open in gallery", f"{gallery.GALLERY_URL}/{meta['id']}")]
     return text, buttons + ([button("View PR", pull_url)] if pull_url else [])
 
 
@@ -154,7 +163,9 @@ def main():
         media = find_media(args.media) if args.media else None
     elif args.pull:
         (folder,) = (args.bundle / "configs").iterdir()
-        message = submission_message(gallery.check_entry(folder), repo, args.pull, event["issue"]["number"])
+        meta = gallery.check_entry(folder)
+        similar = gallery.most_similar(gallery.parse_json((folder / "config.json").read_bytes()), meta["id"])
+        message = submission_message(meta, repo, args.pull, event["issue"]["number"], similar)
         media = find_media(args.bundle)
     elif args.bundle:
         message = failed_message(event["issue"], repo)
