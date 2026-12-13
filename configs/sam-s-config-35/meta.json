@@ -1,0 +1,28 @@
+{
+  "id": "sam-s-config-35",
+  "title": "Sam's config",
+  "description": "Just my personal config on pixel 11 pro xl",
+  "author": {
+    "login": "jackdow92",
+    "id": 368732848
+  },
+  "addedAt": "2026-12-13",
+  "feature": "Island",
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 87,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 11 Pro XL",
+    "android": "17",
+    "screen": "1344x2992"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
