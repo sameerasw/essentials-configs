@@ -67,6 +67,7 @@ jobs:
         run: python scripts/summarize.py bundle --issue "$ISSUE" --repo "$GITHUB_REPOSITORY" --branch "$BRANCH"
       - if: steps.summary.outputs.ok == 'true'
         run: python scripts/validate.py --root bundle/configs --issue "$ISSUE" --author-id "$AUTHOR_ID"
+      - run: gh label create "possible duplicate" --color FBCA04 --description "Very close to a published config" --force
       - id: pull
         if: steps.summary.outputs.ok == 'true'
         env:

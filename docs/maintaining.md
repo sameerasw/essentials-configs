@@ -2,7 +2,7 @@
 
 ## One-time setup
 
-The workflow uses these labels: `submission`, `report`, `island`, `duo`, `status bar`, `device specific`, `has preview` and `needs changes`. Keep their names, or update `scripts/summarize.py`.
+The workflow uses these labels: `submission`, `report`, `island`, `duo`, `status bar`, `device specific`, `has preview`, `possible duplicate` and `needs changes`. Keep their names, or update `scripts/summarize.py`.
 
 It also sets the `Config` issue type if your account has one, and the report form uses `Report`. Issue types are shared by all your repositories. Pull requests can't have types, so they get the labels.
 
@@ -43,6 +43,8 @@ The `Checks must pass` ruleset blocks anything on `main` that hasn't passed the 
 ## Review a submission
 
 The checks cover the settings. Read the title and description, look at the preview, and check the gestures listed in the pull request. Merging publishes the config and closes the issue.
+
+Each submission is compared with the published configs for the same feature, and the pull request names the closest one. At 90% or more it gets a warning and the `possible duplicate` label. Nothing is blocked. The percentage is the share of settings with the same value, ignoring per-screen ones. Open submissions aren't compared with each other.
 
 GitHub holds the checks on pull requests opened by another workflow. Select **Approve workflows to run** on the pull request, then merge once `validate` passes.
 

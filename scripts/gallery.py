@@ -12,6 +12,8 @@ CONFIGS = ROOT / "configs"
 FEATURED = ROOT / "featured.json"
 SCHEMA = json.loads((ROOT / "schema" / "settings.json").read_text("utf-8"))
 
+GALLERY_URL = "https://sameerasw.com/essentials/configs"
+DUPLICATE_PERCENT = 90
 MAX_KEYS = 600
 MAX_TITLE = 60
 MAX_DESCRIPTION = 500
@@ -277,6 +279,35 @@ def check_entry(folder):
     if dump_json(expected) != files["meta.json"]:
         raise Invalid("meta.json does not match the config. Run scripts/validate.py --fix.")
     return expected
+
+
+def similarity(first, second):
+    """Percentage of settings with the same value in both configs. Per-screen settings are ignored."""
+    a, b = ({k: e["value"] for k, e in c["data"].items() if "@" not in k} for c in (first, second))
+    keys = a.keys() | b.keys()
+    same = sum(_same_value(a[key], b[key]) for key in a.keys() & b.keys())
+    return same * 100 // len(keys) if keys else 0
+
+
+def _same_value(first, second):
+    if isinstance(first, float) or isinstance(second, float):
+        return math.isclose(first, second, abs_tol=0.01)
+    return first == second
+
+
+def most_similar(config, entry_id, root=CONFIGS):
+    """Returns (percentage, metadata) for the closest other config of the same feature, or None."""
+    best = None
+    for folder in sorted(root.iterdir()):
+        if folder.name == entry_id or not folder.is_dir():
+            continue
+        other = parse_json((folder / "config.json").read_bytes())
+        if other["feature"] != config["feature"]:
+            continue
+        score = similarity(config, other)
+        if best is None or score > best[0]:
+            best = score, parse_json((folder / "meta.json").read_bytes())
+    return best
 
 
 def check_featured(ids):
