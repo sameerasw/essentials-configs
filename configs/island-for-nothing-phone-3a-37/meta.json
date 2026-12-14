@@ -1,0 +1,29 @@
+{
+  "id": "island-for-nothing-phone-3a-37",
+  "title": "Island for Nothing Phone (3a)",
+  "description": "",
+  "author": {
+    "login": "MasterX185",
+    "id": 202004120
+  },
+  "addedAt": "2026-12-14",
+  "feature": "Island",
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 93,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Nothing",
+    "model": "A059",
+    "android": "17",
+    "screen": "1080x2392"
+  },
+  "displays": [],
+  "preview": null
+}
