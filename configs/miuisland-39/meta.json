@@ -1,0 +1,31 @@
+{
+  "id": "miuisland-39",
+  "title": "MIUIsland",
+  "description": "for miui 14 (redmi note 10s)!",
+  "author": {
+    "login": "ArkanMachmudAlfatih",
+    "id": 166457857
+  },
+  "addedAt": "2026-12-14",
+  "feature": "Island",
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 135,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Xiaomi",
+    "model": "M2101K7BNY",
+    "android": "13",
+    "screen": "1080x2400"
+  },
+  "displays": [
+    "1080x2400"
+  ],
+  "preview": "preview.webp"
+}
