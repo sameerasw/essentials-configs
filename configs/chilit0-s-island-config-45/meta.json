@@ -1,0 +1,29 @@
+{
+  "id": "chilit0-s-island-config-45",
+  "title": "chilit0's Island config",
+  "description": "Updated version: Always balanced, per app icon color for notifications, fast animations and proper spacing between island and screen borders. Works best for Google P9PXL",
+  "author": {
+    "login": "isaacsa51",
+    "id": 43853643
+  },
+  "addedAt": "2026-12-15",
+  "feature": "Island",
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 226,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro XL",
+    "android": "17",
+    "screen": "1344x2992"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
