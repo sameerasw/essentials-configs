@@ -49,7 +49,7 @@ def action_names(config):
     ]
 
 
-def pull_request(folder, issue, repo, branch, skipped, similar=None):
+def pull_request(folder, issue, repo, branch, skipped, similar=None, update=False):
     meta = json.loads((folder / "meta.json").read_text("utf-8"))
     config = json.loads((folder / "config.json").read_text("utf-8"))
     closest = ""
@@ -59,6 +59,7 @@ def pull_request(folder, issue, repo, branch, skipped, similar=None):
         f"Closes #{issue}",
         "",
         *(["> [!WARNING]", f"> This could be a duplicate of {closest}.", ""] if is_duplicate(similar) else []),
+        *(["> [!NOTE]", "> This replaces a config that is already published.", ""] if update else []),
         f"**{plain(meta['title'])}** by {plain(meta['author']['login'])}",
         "",
         plain(meta["description"]) or "No description.",
@@ -83,6 +84,8 @@ def pull_request(folder, issue, repo, branch, skipped, similar=None):
 def comment(result):
     if result.get("ok") is True:
         text = "Thanks! This config passed the checks and is waiting for review."
+        if result.get("update"):
+            text = "Thanks! This update passed the checks and is waiting for review."
         skipped = result.get("skipped")
         if type(skipped) is int and skipped > 0:
             text += f"\n\n{skipped} setting(s) were left out because they can't be shared."
@@ -111,9 +114,12 @@ def main():
         meta = gallery.check_entry(folder)
         similar = gallery.most_similar(gallery.parse_json((folder / "config.json").read_bytes()), meta["id"])
         labels = labels_for(meta, similar)
-        body = pull_request(folder, args.issue, args.repo, args.branch, skipped if type(skipped) is int else 0, similar)
+        update = bool(result.get("update"))
+        body = pull_request(
+            folder, args.issue, args.repo, args.branch, skipped if type(skipped) is int else 0, similar, update
+        )
         (args.bundle / "pull.md").write_text(body, "utf-8")
-        outputs.append(f"id={folder.name}")
+        outputs += [f"id={folder.name}", f"update={folder.name if update else ''}"]
     outputs += [f"labels={','.join(sorted(labels))}", f"remove={','.join(sorted(MANAGED_LABELS - labels))}"]
     if path := os.environ.get("GITHUB_OUTPUT"):
         with open(path, "a", encoding="utf-8") as file:

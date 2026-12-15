@@ -40,6 +40,7 @@ jobs:
         run: |
           git fetch -q --depth=1 origin "$BEFORE"
           git diff --no-renames --diff-filter=A --name-only "$BEFORE" HEAD -- 'configs/*/meta.json' | cut -d/ -f2 > ids.txt
+          git diff --no-renames --diff-filter=M --name-only "$BEFORE" HEAD -- 'configs/*/meta.json' | cut -d/ -f2 > updated.txt
       - if: github.event_name == 'workflow_dispatch'
         env:
           CONFIG: ${{ inputs.config }}
@@ -56,6 +57,15 @@ jobs:
             fi
             gh pr list --state merged --head "submission/${id##*-}" --json url --jq '.[0].url // ""' > "media/$id/pull.txt" < /dev/null
           done < ids.txt
+          if [ -f updated.txt ]; then
+            while read -r id; do
+              mkdir -p "media/$id"
+              if [ -f "configs/$id/preview.webp" ]; then
+                python scripts/preview.py --telegram "configs/$id/preview.webp" "media/$id"
+              fi
+              gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].html_url // ""' > "media/$id/pull.txt" < /dev/null
+            done < updated.txt
+          fi
       - env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001653455300' }}
@@ -68,3 +78,8 @@ jobs:
           while read -r id; do
             python scripts/notify.py --config "$id" --media "media/$id"
           done < ids.txt
+          if [ -f updated.txt ]; then
+            while read -r id; do
+              python scripts/notify.py --config "$id" --media "media/$id" --updated
+            done < updated.txt
+          fi

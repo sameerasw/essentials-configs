@@ -54,6 +54,8 @@ gh variable set DUPLICATE_PERCENT --repo sameerasw/essentials-configs --body 85
 
 The Submission workflow starts the `validate` check on each submission branch, so merge once it passes. GitHub may still offer **Approve workflows to run** on the pull request, which you can ignore: it holds the duplicate runs for pull requests opened by another workflow.
 
+Updates from the app have an `Updates config` section in the issue with the id of an existing config. Only its author can update it: the pull request replaces the folder, keeps the original `addedAt`, adds `updatedAt`, and keeps the old preview unless a new one is sent. Once merged, the update is announced as `Config updated`.
+
 To reject a submission, close both the pull request and the issue.
 
 ## Feature a config

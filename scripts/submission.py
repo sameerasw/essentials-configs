@@ -17,7 +17,7 @@ from pathlib import Path
 
 import gallery
 
-TITLE, DESCRIPTION, CONFIG, PREVIEW = "Title", "Description", "Config file", "Preview"
+TITLE, DESCRIPTION, CONFIG, PREVIEW, UPDATE = "Title", "Description", "Config file", "Preview", "Updates config"
 ATTACHMENT_RE = re.compile(
     r"https://github\.com/user-attachments/(?:assets/[0-9a-f-]{36}|files/\d{1,20}/[A-Za-z0-9._%-]{1,200})"
 )
@@ -31,7 +31,7 @@ def parse_form(body):
     for line in (body or "").replace("\r\n", "\n").split("\n"):
         heading = line[4:].strip() if line.startswith("### ") else None
         if heading is not None:
-            known = heading in (TITLE, DESCRIPTION, CONFIG, PREVIEW) and heading not in sections
+            known = heading in (TITLE, DESCRIPTION, CONFIG, PREVIEW, UPDATE) and heading not in sections
             current = sections.setdefault(heading, []) if known else None
         elif current is not None:
             current.append(line)
@@ -86,11 +86,25 @@ def download(url, limit, label):
     return data
 
 
-def process(issue, out, fetch=download):
+def process(issue, out, fetch=download, root=None):
     import preview
 
+    root = root or gallery.CONFIGS
     form = parse_form(issue["body"])
     errors, config, skipped, image = [], None, 0, None
+    update_id = form.get(UPDATE, "").strip()
+    existing = None
+    if update_id:
+        if not gallery.ID_RE.fullmatch(update_id) or len(update_id) > 64 or not (root / update_id).is_dir():
+            errors.append("The config to update does not exist.")
+        else:
+            try:
+                existing = gallery.check_entry(root / update_id)
+            except gallery.Invalid:
+                errors.append("The config to update could not be read.")
+            else:
+                if existing["author"]["id"] != issue["user"]["id"]:
+                    errors.append("Only the author of a config can update it.")
 
     def attempt(step):
         try:
@@ -114,22 +128,26 @@ def process(issue, out, fetch=download):
     if parsed := attempt(read_config):
         config, skipped = parsed
     image = attempt(read_preview)
+    if existing and not image and existing["preview"] and not errors:
+        image = (root / update_id / "preview.webp").read_bytes()
     if errors:
         return {"ok": False, "errors": errors, "skipped": 0}
 
-    entry_id = gallery.make_id(title, issue["number"])
-    author = {"login": issue["user"]["login"], "id": issue["user"]["id"]}
+    entry_id = existing["id"] if existing else gallery.make_id(title, issue["number"])
+    author = existing["author"] if existing else {"login": issue["user"]["login"], "id": issue["user"]["id"]}
     folder = out / "configs" / entry_id
     folder.mkdir(parents=True)
     if image:
         (folder / "preview.webp").write_bytes(image)
         name, picture = preview.for_telegram(image)
         (out / name).write_bytes(picture)
-    meta = gallery.make_meta(entry_id, title, description, author, issue["created_at"][:10], config, bool(image))
+    added_at = existing["addedAt"] if existing else issue["created_at"][:10]
+    updated_at = issue["created_at"][:10] if existing else None
+    meta = gallery.make_meta(entry_id, title, description, author, added_at, config, bool(image), updated_at)
     (folder / "config.json").write_bytes(gallery.dump_json(config))
     (folder / "meta.json").write_bytes(gallery.dump_json(meta))
     gallery.check_entry(folder)
-    return {"ok": True, "errors": [], "skipped": skipped}
+    return {"ok": True, "errors": [], "skipped": skipped, "update": entry_id if existing else ""}
 
 
 def main():

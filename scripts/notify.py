@@ -61,10 +61,11 @@ def similar_line(similar):
     return f"\n<b>Most similar:</b> {closest}"
 
 
-def submission_message(meta, repo, pull, issue, similar=None):
+def submission_message(meta, repo, pull, issue, similar=None, update=False):
     url = f"https://github.com/{repo}"
     buttons = [button(f"Review PR #{pull}", f"{url}/pull/{pull}"), button(f"Issue #{issue}", f"{url}/issues/{issue}")]
-    return f"🎨 <b>New config submission</b>\n\n{config_details(meta)}{similar_line(similar)}", buttons
+    heading = "🔄 <b>Config update submission</b>" if update else "🎨 <b>New config submission</b>"
+    return f"{heading}\n\n{config_details(meta)}{similar_line(similar)}", buttons
 
 
 def failed_message(issue, repo):
@@ -73,8 +74,9 @@ def failed_message(issue, repo):
     return text, [button(f"Issue #{issue['number']}", url)]
 
 
-def published_message(meta, pull_url):
-    text = f"💜 <b>Config published</b>\n\n{config_details(meta)}\n\nIt shows up in the gallery in a few minutes."
+def published_message(meta, pull_url, update=False):
+    heading, note = ("✨ <b>Config updated</b>", "The new version shows up") if update else ("💜 <b>Config published</b>", "It shows up")
+    text = f"{heading}\n\n{config_details(meta)}\n\n{note} in the gallery in a few minutes."
     buttons = [button("Open in gallery", f"{gallery.GALLERY_URL}/{meta['id']}")]
     return text, buttons + ([button("View PR", pull_url)] if pull_url else [])
 
@@ -146,6 +148,7 @@ def main():
     parser.add_argument("--bundle", type=Path, help="announce the submission in this folder")
     parser.add_argument("--pull", type=int, help="pull request made for the submission")
     parser.add_argument("--config", help="announce this published config")
+    parser.add_argument("--updated", action="store_true", help="the --config was already published and has been replaced")
     parser.add_argument("--media", type=Path, help="folder with the picture and pull request link for --config")
     args = parser.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -158,14 +161,15 @@ def main():
         link_file = args.media / "pull.txt" if args.media else None
         pull_url = link_file.read_text("utf-8").strip() if link_file and link_file.is_file() else ""
         message = published_message(
-            gallery.check_entry(gallery.CONFIGS / args.config), pull_url if PULL_RE.fullmatch(pull_url) else None
+            gallery.check_entry(gallery.CONFIGS / args.config), pull_url if PULL_RE.fullmatch(pull_url) else None, args.updated
         )
         media = find_media(args.media) if args.media else None
     elif args.pull:
         (folder,) = (args.bundle / "configs").iterdir()
         meta = gallery.check_entry(folder)
         similar = gallery.most_similar(gallery.parse_json((folder / "config.json").read_bytes()), meta["id"])
-        message = submission_message(meta, repo, args.pull, event["issue"]["number"], similar)
+        result = json.loads((args.bundle / "result.json").read_text("utf-8"))
+        message = submission_message(meta, repo, args.pull, event["issue"]["number"], similar, bool(result.get("update")))
         media = find_media(args.bundle)
     elif args.bundle:
         message = failed_message(event["issue"], repo)

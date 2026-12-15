@@ -196,7 +196,7 @@ def make_id(title, issue):
     return f"{slug}-{issue}"
 
 
-def make_meta(entry_id, title, description, author, added_at, config, has_preview):
+def make_meta(entry_id, title, description, author, added_at, config, has_preview, updated_at=None):
     displays = {key.split("@")[1] for key in config["data"] if "@" in key}
     return {
         "id": entry_id,
@@ -204,6 +204,7 @@ def make_meta(entry_id, title, description, author, added_at, config, has_previe
         "description": description,
         "author": author,
         "addedAt": added_at,
+        **({"updatedAt": updated_at} if updated_at else {}),
         "feature": config["feature"],
         "appVersionName": config["appVersionName"],
         "appVersionCode": config["appVersionCode"],
@@ -268,6 +269,9 @@ def check_entry(folder):
     added_at = meta.get("addedAt")
     if not isinstance(added_at, str) or not DATE_RE.fullmatch(added_at):
         raise Invalid("addedAt in meta.json is not a date.")
+    updated_at = meta.get("updatedAt")
+    if updated_at is not None and (not isinstance(updated_at, str) or not DATE_RE.fullmatch(updated_at)):
+        raise Invalid("updatedAt in meta.json is not a date.")
     expected = make_meta(
         folder.name,
         clean_text(meta.get("title"), "The title", MAX_TITLE),
@@ -276,6 +280,7 @@ def check_entry(folder):
         added_at,
         config,
         "preview.webp" in files,
+        updated_at,
     )
     if dump_json(expected) != files["meta.json"]:
         raise Invalid("meta.json does not match the config. Run scripts/validate.py --fix.")

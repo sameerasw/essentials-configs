@@ -13,7 +13,14 @@ def fix(folder):
     meta = json.loads((folder / "meta.json").read_text("utf-8"))
     has_preview = (folder / "preview.webp").exists()
     meta = gallery.make_meta(
-        folder.name, meta["title"], meta["description"], meta["author"], meta["addedAt"], config, has_preview
+        folder.name,
+        meta["title"],
+        meta["description"],
+        meta["author"],
+        meta["addedAt"],
+        config,
+        has_preview,
+        meta.get("updatedAt"),
     )
     (folder / "config.json").write_bytes(gallery.dump_json(config))
     (folder / "meta.json").write_bytes(gallery.dump_json(meta))
@@ -24,6 +31,7 @@ def main():
     parser.add_argument("--root", type=Path, default=gallery.CONFIGS, help="folder that holds the config folders")
     parser.add_argument("--fix", action="store_true", help="rewrite config.json and meta.json in their cleaned form")
     parser.add_argument("--issue", type=int, help="require exactly one config, made from this issue")
+    parser.add_argument("--update", help="require the config to be this existing id instead of one made from the issue")
     parser.add_argument("--author-id", type=int, help="require this GitHub user id as the author")
     args = parser.parse_args()
 
@@ -34,7 +42,10 @@ def main():
             if args.fix:
                 fix(folder)
             meta = gallery.check_entry(folder)
-            if args.issue is not None and not meta["id"].endswith(f"-{args.issue}"):
+            if args.update:
+                if meta["id"] != args.update:
+                    raise gallery.Invalid("The id is not the config being updated.")
+            elif args.issue is not None and not meta["id"].endswith(f"-{args.issue}"):
                 raise gallery.Invalid("The id does not belong to this issue.")
             if args.author_id is not None and meta["author"]["id"] != args.author_id:
                 raise gallery.Invalid("The author does not match the issue.")

@@ -68,27 +68,35 @@ jobs:
       - id: summary
         run: python scripts/summarize.py bundle --issue "$ISSUE" --repo "$GITHUB_REPOSITORY" --branch "$BRANCH"
       - if: steps.summary.outputs.ok == 'true'
-        run: python scripts/validate.py --root bundle/configs --issue "$ISSUE" --author-id "$AUTHOR_ID"
+        env:
+          UPDATE: ${{ steps.summary.outputs.update }}
+        run: python scripts/validate.py --root bundle/configs --issue "$ISSUE" --author-id "$AUTHOR_ID" ${UPDATE:+--update "$UPDATE"}
       - run: gh label create "possible duplicate" --color FBCA04 --description "Very close to a published config" --force
       - id: pull
         if: steps.summary.outputs.ok == 'true'
         env:
           ID: ${{ steps.summary.outputs.id }}
+          UPDATE: ${{ steps.summary.outputs.update }}
           LABELS: ${{ steps.summary.outputs.labels }}
           REMOVE: ${{ steps.summary.outputs.remove }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
+          verb=Add
+          if [ -n "$UPDATE" ]; then
+            verb=Update
+            rm -rf "configs/$ID"
+          fi
           cp -R "bundle/configs/$ID" configs/
-          git add "configs/$ID"
-          git commit -m "Add config $ID"
+          git add -A "configs/$ID"
+          git commit -m "$verb config $ID"
           git push --force origin "$BRANCH"
           pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [ -n "$pr" ]; then
-            gh pr edit "$pr" --title "Add config $ID" --body-file bundle/pull.md
+            gh pr edit "$pr" --title "$verb config $ID" --body-file bundle/pull.md
           else
-            pr=$(gh pr create --base main --head "$BRANCH" --title "Add config $ID" --body-file bundle/pull.md)
+            pr=$(gh pr create --base main --head "$BRANCH" --title "$verb config $ID" --body-file bundle/pull.md)
             echo "new=${pr##*/}" >> "$GITHUB_OUTPUT"
           fi
           gh pr edit "$pr" --add-assignee "$OWNER" --add-label "submission,$LABELS" --remove-label "$REMOVE" ||
