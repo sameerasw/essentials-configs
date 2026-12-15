@@ -147,7 +147,7 @@ def process(issue, out, fetch=download, root=None):
     (folder / "config.json").write_bytes(gallery.dump_json(config))
     (folder / "meta.json").write_bytes(gallery.dump_json(meta))
     gallery.check_entry(folder)
-    return {"ok": True, "errors": [], "skipped": skipped, "update": entry_id if existing else ""}
+    return {"ok": True, "errors": [], "skipped": skipped, **({"update": entry_id} if existing else {})}
 
 
 def main():
