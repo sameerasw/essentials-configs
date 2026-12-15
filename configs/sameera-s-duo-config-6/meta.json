@@ -7,10 +7,11 @@
     "id": 68902530
   },
   "addedAt": "2026-12-12",
+  "updatedAt": "2026-12-15",
   "feature": "Duo",
-  "appVersionName": "22.1-beta.3",
-  "appVersionCode": 76,
-  "settings": 47,
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 48,
   "sections": [
     "device",
     "interactions",
@@ -25,6 +26,7 @@
     "screen": "960x2142"
   },
   "displays": [
+    "1280x2856",
     "960x2142"
   ],
   "preview": "preview.webp"
