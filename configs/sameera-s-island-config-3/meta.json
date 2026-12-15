@@ -7,10 +7,11 @@
     "id": 68902530
   },
   "addedAt": "2026-12-12",
+  "updatedAt": "2026-12-15",
   "feature": "Island",
-  "appVersionName": "22.1-beta.3",
-  "appVersionCode": 76,
-  "settings": 231,
+  "appVersionName": "23.0-beta.1",
+  "appVersionCode": 78,
+  "settings": 235,
   "sections": [
     "device",
     "interactions",
@@ -27,6 +28,7 @@
   },
   "displays": [
     "1084x2412",
+    "1280x2856",
     "960x2142"
   ],
   "preview": "preview.webp"
