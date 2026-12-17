@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Island",
-  "appVersionName": "23.0-beta.1",
+  "appVersionName": "23.0-beta.3",
   "appVersionCode": 78,
-  "createdAt": "2026-12-15T07:19:58Z",
+  "createdAt": "2026-12-17T23:31:58Z",
   "device": {
     "brand": "Google",
     "model": "Pixel 9 Pro",
@@ -42,7 +42,7 @@
     },
     "island_animation_speed": {
       "type": "Float",
-      "value": 0.9696407
+      "value": 0.92048943
     },
     "island_backdrop_blur": {
       "type": "Boolean",
@@ -54,7 +54,7 @@
     },
     "island_balance_compact": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "island_battery_charging_anim": {
       "type": "Boolean",
@@ -308,6 +308,10 @@
       "type": "Boolean",
       "value": true
     },
+    "island_dismissible": {
+      "type": "Boolean",
+      "value": true
+    },
     "island_dynamic_hide_status_bar": {
       "type": "Boolean",
       "value": false
@@ -348,6 +352,10 @@
       "type": "Float",
       "value": 55.98
     },
+    "island_expanded_roundness@960x2142": {
+      "type": "Float",
+      "value": 54.998455
+    },
     "island_expanded_scale": {
       "type": "Float",
       "value": 1.0582007
@@ -374,7 +382,7 @@
     },
     "island_expanded_top_padding@960x2142": {
       "type": "Float",
-      "value": 12.996726
+      "value": 8.847656
     },
     "island_expanded_width": {
       "type": "Float",
@@ -412,13 +420,9 @@
       "type": "Float",
       "value": 0.791649
     },
-    "island_glow_rim": {
-      "type": "Boolean",
-      "value": true
-    },
     "island_glow_size": {
       "type": "Float",
-      "value": 1.5830022
+      "value": 1.581695
     },
     "island_hidden_entries": {
       "type": "String",
