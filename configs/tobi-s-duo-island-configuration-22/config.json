@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Duo",
-  "appVersionName": "22.2-beta.1",
+  "appVersionName": "23.0-beta.3",
   "appVersionCode": 78,
-  "createdAt": "2026-12-12T23:13:25Z",
+  "createdAt": "2026-12-18T13:28:54Z",
   "device": {
     "brand": "Google",
     "model": "Pixel 7",
@@ -20,15 +20,15 @@
   "data": {
     "duo_arc_thickness": {
       "type": "Float",
-      "value": 2.9409723
+      "value": 3.21
     },
     "duo_battery_charging_color": {
       "type": "String",
-      "value": "#3F51B5"
+      "value": "#00E676"
     },
     "duo_battery_charging_color_enabled": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "duo_battery_critical_color": {
       "type": "String",
@@ -92,7 +92,7 @@
     },
     "duo_dot_size": {
       "type": "Float",
-      "value": 1.6328125
+      "value": 1.671875
     },
     "duo_hide_on_shade": {
       "type": "Boolean",
@@ -112,7 +112,7 @@
     },
     "duo_island_combined": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "duo_keep_in_fullscreen": {
       "type": "Boolean",
@@ -136,11 +136,11 @@
     },
     "duo_outline_thickness": {
       "type": "Float",
-      "value": 6.0
+      "value": 3.2179413
     },
     "duo_ring_radius": {
       "type": "Float",
-      "value": 0.40208334
+      "value": 0.41
     },
     "duo_rotate_album_art": {
       "type": "Boolean",
@@ -176,11 +176,11 @@
     },
     "duo_show_when_island_dismissed": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "duo_slide_invert_direction": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "duo_slide_mode": {
       "type": "String",
