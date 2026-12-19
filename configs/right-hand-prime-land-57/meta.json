@@ -1,0 +1,32 @@
+{
+  "id": "right-hand-prime-land-57",
+  "title": "Right hand prime-land",
+  "description": "it's my mostly right handed setup of island that keeps nice and equal.",
+  "author": {
+    "login": "Salitt-UK",
+    "id": 287291169
+  },
+  "addedAt": "2026-12-19",
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 161,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [
+    "1080x2424"
+  ],
+  "preview": "preview.webp"
+}
