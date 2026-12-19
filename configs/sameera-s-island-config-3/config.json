@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Island",
-  "appVersionName": "23.0-beta.3",
-  "appVersionCode": 78,
-  "createdAt": "2026-12-17T23:31:58Z",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "createdAt": "2026-12-19T18:58:56Z",
   "device": {
     "brand": "Google",
     "model": "Pixel 9 Pro",
@@ -42,7 +42,7 @@
     },
     "island_animation_speed": {
       "type": "Float",
-      "value": 0.92048943
+      "value": 0.9237166
     },
     "island_backdrop_blur": {
       "type": "Boolean",
@@ -86,7 +86,7 @@
     },
     "island_battery_peek_alerts": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "island_battery_percentage": {
       "type": "Boolean",
@@ -155,10 +155,6 @@
     "island_brief_show_seconds": {
       "type": "Boolean",
       "value": false
-    },
-    "island_brief_two_line_header": {
-      "type": "Boolean",
-      "value": true
     },
     "island_calendar_compact_time": {
       "type": "Boolean",
@@ -246,7 +242,7 @@
     },
     "island_camera_size@960x2142": {
       "type": "Float",
-      "value": 0.8912184
+      "value": 0.9432382
     },
     "island_catch_up_enabled": {
       "type": "Boolean",
@@ -263,6 +259,10 @@
     "island_chip_notifications": {
       "type": "Boolean",
       "value": true
+    },
+    "island_chip_sound_mode": {
+      "type": "Boolean",
+      "value": false
     },
     "island_chips": {
       "type": "Boolean",
@@ -530,7 +530,7 @@
     },
     "island_max_items@960x2142": {
       "type": "Int",
-      "value": 4
+      "value": 3
     },
     "island_max_width": {
       "type": "Float",
@@ -558,7 +558,7 @@
     },
     "island_media_show_previous": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "island_media_use_art_color": {
       "type": "Boolean",
@@ -766,7 +766,7 @@
     },
     "island_show_flashlight": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_show_glow": {
       "type": "Boolean",
@@ -851,6 +851,10 @@
     "island_sound_mode_keep_icon": {
       "type": "Boolean",
       "value": false
+    },
+    "island_sound_mode_vibrate_shake": {
+      "type": "Boolean",
+      "value": true
     },
     "island_starlink_chip": {
       "type": "Boolean",
