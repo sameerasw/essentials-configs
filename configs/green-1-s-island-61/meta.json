@@ -1,0 +1,29 @@
+{
+  "id": "green-1-s-island-61",
+  "title": "Green_1's island",
+  "description": "Made for my Galaxy A35 setup.",
+  "author": {
+    "login": "bur-gun-dy",
+    "id": 249897374
+  },
+  "addedAt": "2026-12-19",
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 94,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A356U",
+    "android": "17",
+    "screen": "1080x2340"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
