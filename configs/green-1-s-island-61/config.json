@@ -1,0 +1,399 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "createdAt": "2026-12-19T22:03:41Z",
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A356U",
+    "android": "17",
+    "screen": "1080x2340"
+  },
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "data": {
+    "island_always_gestures": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_backdrop_blur": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_backdrop_blur_radius": {
+      "type": "Float",
+      "value": 120.0
+    },
+    "island_balance_compact": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_charging_anim": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_critical_anim": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_battery_idle_color": {
+      "type": "String",
+      "value": "#FFFFFF"
+    },
+    "island_battery_idle_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_battery_percentage": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_percentage_conditional": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_battery_style": {
+      "type": "String",
+      "value": "ring"
+    },
+    "island_bond_edge": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_border_outline_color": {
+      "type": "String",
+      "value": "#202020"
+    },
+    "island_border_outline_dynamic": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_border_outline_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_border_outline_hide_expanded": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_border_outline_thickness": {
+      "type": "Float",
+      "value": 1.0
+    },
+    "island_brief_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_call_show_mode": {
+      "type": "String",
+      "value": "compact"
+    },
+    "island_camera_offset_x": {
+      "type": "Float",
+      "value": 50.0
+    },
+    "island_camera_offset_y": {
+      "type": "Float",
+      "value": 2.3931625
+    },
+    "island_camera_position": {
+      "type": "String",
+      "value": "center"
+    },
+    "island_camera_size": {
+      "type": "Float",
+      "value": 0.78571427
+    },
+    "island_catch_up_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_device_state": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_chip_media": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chips": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_dismiss_on_outside": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_expanded_scale": {
+      "type": "Float",
+      "value": 1.0
+    },
+    "island_expanded_timeout_ms": {
+      "type": "Long",
+      "value": 8000
+    },
+    "island_expanded_top_padding": {
+      "type": "Float",
+      "value": 0.0
+    },
+    "island_expanded_width": {
+      "type": "Float",
+      "value": 230.38277
+    },
+    "island_hide_live_updates": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_hide_media_in_owner_app": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_hide_on_shade": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_hide_status_bar_insets": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_hide_when_screen_off": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_icon_color_mode": {
+      "type": "String",
+      "value": "dynamic"
+    },
+    "island_icon_material_you": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_keep_in_fullscreen": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_keep_on_landscape": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_landscape_top_spacing": {
+      "type": "Float",
+      "value": 0.0
+    },
+    "island_launcher_mode_device_state": {
+      "type": "String",
+      "value": "default"
+    },
+    "island_launcher_mode_media": {
+      "type": "String",
+      "value": "hide"
+    },
+    "island_like_while_playing": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_live_updates_expanded": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_lock_mode_device_state": {
+      "type": "String",
+      "value": "always"
+    },
+    "island_lock_mode_media": {
+      "type": "String",
+      "value": "always"
+    },
+    "island_long_press_action": {
+      "type": "String",
+      "value": "{\"type\":\"ToggleFlashlight\"}"
+    },
+    "island_max_width": {
+      "type": "Float",
+      "value": 150.0
+    },
+    "island_media_bubble": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_media_keep_expanded": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_keep_when_paused": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_peek_song_change": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_player_style": {
+      "type": "String",
+      "value": "default"
+    },
+    "island_media_use_art_color": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_network_activity": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_neural_expressive": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_neural_expressive_always": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_keep_progress": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_peek_style": {
+      "type": "String",
+      "value": "full"
+    },
+    "island_prefer_still": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_preview_ring": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_preview_stage": {
+      "type": "String",
+      "value": "auto"
+    },
+    "island_progressive_blur": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_pulse_shadow_on_notification": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_rotation_mode_device_state": {
+      "type": "String",
+      "value": "landscape"
+    },
+    "island_secondary_bubble": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_alarm": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_calendar": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_conscious_gate": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_device_state": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_devices": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_flashlight": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_glow": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_media": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_network": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_notifications": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_signal": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_sound_mode": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_time_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_when": {
+      "type": "String",
+      "value": "screen_on"
+    },
+    "island_signal_low_only": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_signal_wifi": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_slide_mode": {
+      "type": "String",
+      "value": "brightness"
+    },
+    "island_slide_track": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_still_hide_media_icon": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_suppress_system_heads_up": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_tap_to_open_expanded": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_themed_app_icons": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_timeout_ms": {
+      "type": "Long",
+      "value": 3000
+    },
+    "island_transparency": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_use_auto_detect": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
