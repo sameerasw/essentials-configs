@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Duo",
-  "appVersionName": "22.1-beta.3",
-  "appVersionCode": 76,
-  "createdAt": "2026-12-12T11:02:26Z",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "createdAt": "2026-12-20T08:29:15Z",
   "device": {
     "brand": "Google",
     "model": "Pixel 9 Pro",
@@ -63,6 +63,10 @@
       "type": "Float",
       "value": 1.0973449
     },
+    "duo_camera_size@1280x2856": {
+      "type": "Float",
+      "value": 1.0
+    },
     "duo_camera_size@960x2142": {
       "type": "Float",
       "value": 1.0
@@ -77,7 +81,7 @@
     },
     "duo_dot_size": {
       "type": "Float",
-      "value": 2.4323967
+      "value": 2.548841
     },
     "duo_double_tap_action": {
       "type": "String",
@@ -89,7 +93,7 @@
     },
     "duo_hide_time_on_launcher": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "duo_hide_when_screen_off": {
       "type": "Boolean",
@@ -109,7 +113,7 @@
     },
     "duo_long_press_action": {
       "type": "String",
-      "value": "{\"type\":\"MediaPlayPause\"}"
+      "value": "{\"type\":\"TakeScreenshot\"}"
     },
     "duo_match_island_colors": {
       "type": "Boolean",
@@ -125,11 +129,11 @@
     },
     "duo_outline_opacity": {
       "type": "Float",
-      "value": 0.24027258
+      "value": 1.0
     },
     "duo_outline_thickness": {
       "type": "Float",
-      "value": 0.98878646
+      "value": 1.5743606
     },
     "duo_ring_radius": {
       "type": "Float",
@@ -149,7 +153,7 @@
     },
     "duo_show_flashlight": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "duo_show_media": {
       "type": "Boolean",
@@ -161,7 +165,7 @@
     },
     "duo_show_progress": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "duo_show_time": {
       "type": "Boolean",
