@@ -1,0 +1,29 @@
+{
+  "id": "proper-replacement-for-the-status-bar-74",
+  "title": "proper replacement for the status bar",
+  "description": "disable the status bar entirely for it to look good, including notifications",
+  "author": {
+    "login": "heneimaagh-lgtm",
+    "id": 284388203
+  },
+  "addedAt": "2026-12-20",
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 189,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 10a",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
