@@ -1,0 +1,28 @@
+{
+  "id": "hussain-s-island-samsung-galaxy-a51-76",
+  "title": "Hussain's Island Samsung Galaxy A51",
+  "description": "This Island is just my preference. I don't know if it is good but it is made for me.",
+  "author": {
+    "login": "hussainidrees386-ux",
+    "id": 348625832
+  },
+  "addedAt": "2026-12-20",
+  "feature": "Island",
+  "appVersionName": "23.1",
+  "appVersionCode": 80,
+  "settings": 116,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A515F",
+    "android": "13",
+    "screen": "1080x2400"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
