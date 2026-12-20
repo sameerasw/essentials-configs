@@ -1,0 +1,29 @@
+{
+  "id": "pixel-10-island-65",
+  "title": "Pixel 10 island",
+  "description": "I tried to make it take up as little space as possible",
+  "author": {
+    "login": "trololohka",
+    "id": 234701163
+  },
+  "addedAt": "2026-12-20",
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 141,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 10 Pro",
+    "android": "17",
+    "screen": "1280x2856"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
