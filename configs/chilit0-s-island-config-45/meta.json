@@ -7,11 +7,13 @@
     "id": 43853643
   },
   "addedAt": "2026-12-15",
+  "updatedAt": "2026-12-20",
   "feature": "Island",
-  "appVersionName": "23.0-beta.1",
-  "appVersionCode": 78,
-  "settings": 226,
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 253,
   "sections": [
+    "device",
     "interactions",
     "placement",
     "plugins",
@@ -24,6 +26,8 @@
     "android": "17",
     "screen": "1344x2992"
   },
-  "displays": [],
+  "displays": [
+    "1344x2992"
+  ],
   "preview": "preview.webp"
 }
