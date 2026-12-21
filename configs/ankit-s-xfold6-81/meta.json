@@ -1,0 +1,29 @@
+{
+  "id": "ankit-s-xfold6-81",
+  "title": "Ankit's xfold6",
+  "description": "Multiple plugins , easy one hand usage.",
+  "author": {
+    "login": "ankitkamal24-lgtm",
+    "id": 309852916
+  },
+  "addedAt": "2026-12-21",
+  "feature": "Island",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 237,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Vivo",
+    "model": "V2559",
+    "android": "17",
+    "screen": "1120x2528"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
