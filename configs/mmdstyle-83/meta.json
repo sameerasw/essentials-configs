@@ -1,0 +1,31 @@
+{
+  "id": "mmdstyle-83",
+  "title": "MmdStyle",
+  "description": "",
+  "author": {
+    "login": "mohammadjeddi98-cpu",
+    "id": 341915535
+  },
+  "addedAt": "2026-12-22",
+  "feature": "Island",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 85,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Xiaomi",
+    "model": "2412DPC0AG",
+    "android": "17",
+    "screen": "1220x2712"
+  },
+  "displays": [
+    "1220x2712"
+  ],
+  "preview": "preview.webp"
+}

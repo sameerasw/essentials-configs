@@ -1,0 +1,363 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Island",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "createdAt": "2026-12-22T09:28:05Z",
+  "device": {
+    "brand": "Xiaomi",
+    "model": "2412DPC0AG",
+    "android": "17",
+    "screen": "1220x2712"
+  },
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "data": {
+    "island_alarm_show_remaining": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_always_gestures": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_animation_speed": {
+      "type": "Float",
+      "value": 0.7
+    },
+    "island_battery_idle_color": {
+      "type": "String",
+      "value": "#00E676"
+    },
+    "island_battery_idle_color_enabled": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_battery_percentage": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_style": {
+      "type": "String",
+      "value": "icon"
+    },
+    "island_brief_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_brief_event_count": {
+      "type": "Int",
+      "value": 2
+    },
+    "island_brief_show_seconds": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_camera_offset_x@1220x2712": {
+      "type": "Float",
+      "value": 50.0
+    },
+    "island_camera_offset_y@1220x2712": {
+      "type": "Float",
+      "value": 2.3967552
+    },
+    "island_camera_size@1220x2712": {
+      "type": "Float",
+      "value": 0.63461536
+    },
+    "island_chip_alarm": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_battery": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_media": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_chip_network": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_notifications": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_sound_mode": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_dismiss_on_outside": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_dismissible": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_dynamic_hide_status_bar": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_hide_icons": {
+      "type": "String",
+      "value": "notifications,system,clock"
+    },
+    "island_hide_icons_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_hide_in_owner_app": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_hide_live_updates": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_hide_status_bar_insets": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_icon_material_you": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_live_updates_expanded": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_lock_mode_battery": {
+      "type": "String",
+      "value": "unlocked"
+    },
+    "island_lock_mode_notifications": {
+      "type": "String",
+      "value": "always"
+    },
+    "island_lock_mode_time": {
+      "type": "String",
+      "value": "unlocked"
+    },
+    "island_max_items@1220x2712": {
+      "type": "Int",
+      "value": 6
+    },
+    "island_media_bubble": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_keep_expanded": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_keep_when_paused": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_media_peek_song_change": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_media_player_style": {
+      "type": "String",
+      "value": "default"
+    },
+    "island_media_show_previous": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_media_use_art_color": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_network_activity": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_network_vpn": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_neural_expressive": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_notif_filter_apps": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_force_dismiss_on_open": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_notif_hub": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_chat_pictures": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_group": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_hub_order": {
+      "type": "String",
+      "value": "priority"
+    },
+    "island_notif_hub_silent": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_notif_max_height": {
+      "type": "Float",
+      "value": 0.0
+    },
+    "island_notif_peek_style": {
+      "type": "String",
+      "value": "compact"
+    },
+    "island_notif_skip_silent": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_otp_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_padding_around@1220x2712": {
+      "type": "Float",
+      "value": 4.0
+    },
+    "island_persistent_order": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_preview_ring": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_preview_stage": {
+      "type": "String",
+      "value": "auto"
+    },
+    "island_secondary_bubble": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_alarm": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_caffeinate": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_calendar": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_device_state": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_glow": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_show_hotspot": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_network": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_notifications": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_signal": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_time_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_show_when": {
+      "type": "String",
+      "value": "always"
+    },
+    "island_signal_low_only": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_signal_show_mode": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_signal_wifi": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_suppress_system_heads_up": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_tap_to_open_expanded": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_themed_app_icons": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_themed_text": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_time_chip": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_time_day_suffix": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_time_format": {
+      "type": "String",
+      "value": "24h"
+    },
+    "island_time_leading_zero": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_time_show_seconds": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_transparency": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_use_auto_detect@1220x2712": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
