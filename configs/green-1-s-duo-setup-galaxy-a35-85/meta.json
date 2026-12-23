@@ -1,0 +1,28 @@
+{
+  "id": "green-1-s-duo-setup-galaxy-a35-85",
+  "title": "Green_1's Duo setup (Galaxy A35)",
+  "description": "My personal setup for my Galaxy A35.",
+  "author": {
+    "login": "bur-gun-dy",
+    "id": 249897374
+  },
+  "addedAt": "2026-12-23",
+  "feature": "Duo",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 39,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A356U",
+    "android": "17",
+    "screen": "1080x2340"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
