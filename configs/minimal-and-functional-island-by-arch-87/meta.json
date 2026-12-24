@@ -1,0 +1,28 @@
+{
+  "id": "minimal-and-functional-island-by-arch-87",
+  "title": "Minimal and Functional Island by Arch",
+  "description": "",
+  "author": {
+    "login": "bandhankumardas009",
+    "id": 301808419
+  },
+  "addedAt": "2026-12-24",
+  "feature": "Statusbar icons",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 24,
+  "sections": [
+    "clock_battery",
+    "hiding",
+    "icons",
+    "smart"
+  ],
+  "device": {
+    "brand": "Motorola",
+    "model": "motorola edge 60 pro",
+    "android": "17",
+    "screen": "1220x2712"
+  },
+  "displays": [],
+  "preview": null
+}
