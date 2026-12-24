@@ -1,0 +1,178 @@
+{
+  "format": "essentials-config",
+  "schema": 1,
+  "feature": "Duo",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "createdAt": "2026-12-23T22:48:03Z",
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A356U",
+    "android": "17",
+    "screen": "1080x2340"
+  },
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "data": {
+    "duo_arc_thickness": {
+      "type": "Float",
+      "value": 3.5
+    },
+    "duo_battery_charging_animation_loop": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_battery_charging_color": {
+      "type": "String",
+      "value": "auto"
+    },
+    "duo_battery_critical_color": {
+      "type": "String",
+      "value": "#F44336"
+    },
+    "duo_battery_critical_level": {
+      "type": "Int",
+      "value": 5
+    },
+    "duo_battery_low_color": {
+      "type": "String",
+      "value": "#FF9800"
+    },
+    "duo_battery_low_level": {
+      "type": "Int",
+      "value": 15
+    },
+    "duo_battery_percentage_only_colored": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_battery_power_save_color": {
+      "type": "String",
+      "value": "#4CAF50"
+    },
+    "duo_camera_offset_x": {
+      "type": "Float",
+      "value": 43.0
+    },
+    "duo_camera_offset_y": {
+      "type": "Float",
+      "value": 2.5
+    },
+    "duo_camera_size": {
+      "type": "Float",
+      "value": 0.6
+    },
+    "duo_custom_color": {
+      "type": "String",
+      "value": "#FFFFFF"
+    },
+    "duo_dot_size": {
+      "type": "Float",
+      "value": 2.0
+    },
+    "duo_double_tap_action": {
+      "type": "String",
+      "value": "{\"type\":\"ToggleFlashlight\"}"
+    },
+    "duo_hide_on_shade": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_locked": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_screen_off": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_hide_when_screen_off_only_idle": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_island_combined": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_keep_in_fullscreen": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_long_press_action": {
+      "type": "String",
+      "value": "{\"type\":\"TurnOnAutoBrightness\"}"
+    },
+    "duo_match_island_colors": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_outline_enabled": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_outline_opacity": {
+      "type": "Float",
+      "value": 1.0
+    },
+    "duo_outline_thickness": {
+      "type": "Float",
+      "value": 2.0
+    },
+    "duo_ring_radius": {
+      "type": "Float",
+      "value": 0.75
+    },
+    "duo_show_battery": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_battery_percentage": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_flashlight": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_media": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_networks": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_show_progress": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_show_time": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_slide_mode": {
+      "type": "String",
+      "value": "brightness"
+    },
+    "duo_tap_for_brief": {
+      "type": "Boolean",
+      "value": false
+    },
+    "duo_time_text_scale": {
+      "type": "Float",
+      "value": 0.97200954
+    },
+    "duo_use_auto_detect": {
+      "type": "Boolean",
+      "value": true
+    },
+    "duo_use_material_you": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
