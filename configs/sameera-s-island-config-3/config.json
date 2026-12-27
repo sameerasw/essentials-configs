@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Island",
-  "appVersionName": "23.0",
-  "appVersionCode": 79,
-  "createdAt": "2026-12-19T18:58:56Z",
+  "appVersionName": "23.3-beta.3",
+  "appVersionCode": 81,
+  "createdAt": "2026-12-27T19:53:00Z",
   "device": {
     "brand": "Google",
     "model": "Pixel 9 Pro",
@@ -42,7 +42,7 @@
     },
     "island_animation_speed": {
       "type": "Float",
-      "value": 0.9237166
+      "value": 0.9245444
     },
     "island_backdrop_blur": {
       "type": "Boolean",
@@ -50,7 +50,7 @@
     },
     "island_backdrop_blur_radius": {
       "type": "Float",
-      "value": 20.0
+      "value": 37.04867
     },
     "island_balance_compact": {
       "type": "Boolean",
@@ -105,6 +105,10 @@
       "value": "icon"
     },
     "island_bond_edge": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_bond_edge@960x2142": {
       "type": "Boolean",
       "value": true
     },
@@ -252,7 +256,35 @@
       "type": "Long",
       "value": 10801
     },
+    "island_chip_alarm": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_caffeinate": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_calendar": {
+      "type": "Boolean",
+      "value": false
+    },
     "island_chip_device_state": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_devices": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_flashlight": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_media": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_navigation": {
       "type": "Boolean",
       "value": false
     },
@@ -261,6 +293,14 @@
       "value": true
     },
     "island_chip_sound_mode": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_timer": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_chip_travel": {
       "type": "Boolean",
       "value": false
     },
@@ -392,6 +432,10 @@
       "type": "Float",
       "value": 350.0
     },
+    "island_expanded_width@960x2142": {
+      "type": "Float",
+      "value": 500.0
+    },
     "island_font_scale": {
       "type": "Float",
       "value": 0.93807346
@@ -402,7 +446,7 @@
     },
     "island_font_scale@960x2142": {
       "type": "Float",
-      "value": 0.9265881
+      "value": 0.9260962
     },
     "island_gesture_hints": {
       "type": "Boolean",
@@ -542,7 +586,7 @@
     },
     "island_max_width@960x2142": {
       "type": "Float",
-      "value": 395.56873
+      "value": 400.0
     },
     "island_media_bubble": {
       "type": "Boolean",
@@ -642,7 +686,7 @@
     },
     "island_notif_max_height": {
       "type": "Float",
-      "value": 772.0528
+      "value": 522.9434
     },
     "island_notif_peek_style": {
       "type": "String",
@@ -698,7 +742,7 @@
     },
     "island_progressive_blur": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_pulse_shadow_blur": {
       "type": "Float",
@@ -714,7 +758,7 @@
     },
     "island_pulse_shadow_on_notification": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_pulse_shadow_opacity": {
       "type": "Float",
@@ -766,7 +810,7 @@
     },
     "island_show_flashlight": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "island_show_glow": {
       "type": "Boolean",
