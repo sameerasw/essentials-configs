@@ -1,0 +1,29 @@
+{
+  "id": "acan-atix-config-89",
+  "title": "AcAn Atix Config",
+  "description": "My setup for the dynamic bubble. I hope you like it.",
+  "author": {
+    "login": "AcAnAtix",
+    "id": 272120120
+  },
+  "addedAt": "2026-12-25",
+  "feature": "Island",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 158,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 8",
+    "android": "17",
+    "screen": "1080x2400"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
