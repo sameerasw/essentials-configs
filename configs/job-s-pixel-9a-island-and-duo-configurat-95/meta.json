@@ -1,0 +1,28 @@
+{
+  "id": "job-s-pixel-9a-island-and-duo-configurat-95",
+  "title": "JoB's Pixel 9a Island and duo configuration",
+  "description": "Pixel 9a red Island",
+  "author": {
+    "login": "jonasbueckner-hash",
+    "id": 269996062
+  },
+  "addedAt": "2026-12-30",
+  "feature": "Island",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 25,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9a",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
