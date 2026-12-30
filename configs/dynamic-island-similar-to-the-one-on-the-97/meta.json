@@ -1,0 +1,28 @@
+{
+  "id": "dynamic-island-similar-to-the-one-on-the-97",
+  "title": "Dynamic Island similar to the one on the iPhone",
+  "description": "This dynamic island is similar to the one Apple uses on its iPhone devices: bubble-style notifications, a customized status bar, and integration with applications—for example, Overcast.",
+  "author": {
+    "login": "jcasadomolina",
+    "id": 124878375
+  },
+  "addedAt": "2026-12-30",
+  "feature": "Island",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 149,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9a",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
