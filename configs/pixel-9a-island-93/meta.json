@@ -1,0 +1,29 @@
+{
+  "id": "pixel-9a-island-93",
+  "title": "pixel 9a island",
+  "description": "",
+  "author": {
+    "login": "jonasbueckner-hash",
+    "id": 269996062
+  },
+  "addedAt": "2026-12-28",
+  "feature": "Island",
+  "appVersionName": "23.2",
+  "appVersionCode": 81,
+  "settings": 191,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9a",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
