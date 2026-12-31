@@ -1,0 +1,32 @@
+{
+  "id": "bengi-s-island-config-for-galaxy-users-105",
+  "title": "Bengi's Island config for Galaxy users.",
+  "description": "I built & configured this island setup to use on my Galaxy A55. Thin black border for separation over pitch black (oled black) backgrounds. _**Best used with the Quickstar module from Good Lock!**_",
+  "author": {
+    "login": "pingucris",
+    "id": 69000757
+  },
+  "addedAt": "2026-12-31",
+  "feature": "Island",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 151,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A556E",
+    "android": "17",
+    "screen": "1080x2340"
+  },
+  "displays": [
+    "1080x2340"
+  ],
+  "preview": "preview.webp"
+}
