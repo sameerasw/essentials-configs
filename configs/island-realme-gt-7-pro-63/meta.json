@@ -1,0 +1,29 @@
+{
+  "id": "island-realme-gt-7-pro-63",
+  "title": "island realme gt 7 pro",
+  "description": "simple and clean imo(couldn't figure out what to do with notifications so requires a little changes)",
+  "author": {
+    "login": "Qwer6768",
+    "id": 199404707
+  },
+  "addedAt": "2026-12-19",
+  "feature": "Island",
+  "appVersionName": "23.0",
+  "appVersionCode": 79,
+  "settings": 77,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Realme",
+    "model": "RMX5011",
+    "android": "17",
+    "screen": "1264x2780"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
