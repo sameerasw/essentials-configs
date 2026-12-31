@@ -1,0 +1,29 @@
+{
+  "id": "dynamic-status-bar-103",
+  "title": "Dynamic Status Bar",
+  "description": "Uses status glance and duo exclusively for clock and battery respectively. Everything else is part of the island. With no media playing or no notifications, the current weather displays next to wifi signal.",
+  "author": {
+    "login": "minecraftian2003pants",
+    "id": 340342822
+  },
+  "addedAt": "2026-12-31",
+  "feature": "Island",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 211,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9 Pro XL",
+    "android": "17",
+    "screen": "1008x2244"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
