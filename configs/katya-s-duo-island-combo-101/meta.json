@@ -1,0 +1,28 @@
+{
+  "id": "katya-s-duo-island-combo-101",
+  "title": "Katya's Duo+Island combo",
+  "description": "With a black homescreen running a launcher with only text, this is a great way to match the vibe! Make sure to get both the Duo and Island installed for it to look this way!",
+  "author": {
+    "login": "KishkaCat",
+    "id": 178309739
+  },
+  "addedAt": "2026-12-31",
+  "feature": "Duo",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 25,
+  "sections": [
+    "interactions",
+    "placement",
+    "plugins",
+    "visuals"
+  ],
+  "device": {
+    "brand": "Google",
+    "model": "Pixel 9",
+    "android": "17",
+    "screen": "1080x2424"
+  },
+  "displays": [],
+  "preview": "preview.webp"
+}
