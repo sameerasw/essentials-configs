@@ -2,9 +2,9 @@
   "format": "essentials-config",
   "schema": 1,
   "feature": "Island",
-  "appVersionName": "23.2",
-  "appVersionCode": 81,
-  "createdAt": "2026-12-22T09:28:05Z",
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "createdAt": "2027-01-01T04:33:00Z",
   "device": {
     "brand": "Xiaomi",
     "model": "2412DPC0AG",
@@ -12,13 +12,16 @@
     "screen": "1220x2712"
   },
   "sections": [
-    "device",
     "interactions",
     "placement",
     "plugins",
     "visuals"
   ],
   "data": {
+    "island_alarm_hide_time": {
+      "type": "Boolean",
+      "value": false
+    },
     "island_alarm_show_remaining": {
       "type": "Boolean",
       "value": false
@@ -31,6 +34,18 @@
       "type": "Float",
       "value": 0.7
     },
+    "island_balance_compact": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_charging_anim": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_icon_conditional": {
+      "type": "Boolean",
+      "value": true
+    },
     "island_battery_idle_color": {
       "type": "String",
       "value": "#00E676"
@@ -39,13 +54,29 @@
       "type": "Boolean",
       "value": false
     },
+    "island_battery_only_low": {
+      "type": "Boolean",
+      "value": true
+    },
     "island_battery_percentage": {
+      "type": "Boolean",
+      "value": true
+    },
+    "island_battery_percentage_conditional": {
+      "type": "Boolean",
+      "value": false
+    },
+    "island_battery_status_icon": {
       "type": "Boolean",
       "value": true
     },
     "island_battery_style": {
       "type": "String",
       "value": "icon"
+    },
+    "island_border_outline_enabled": {
+      "type": "Boolean",
+      "value": false
     },
     "island_brief_enabled": {
       "type": "Boolean",
@@ -59,18 +90,6 @@
       "type": "Boolean",
       "value": true
     },
-    "island_camera_offset_x@1220x2712": {
-      "type": "Float",
-      "value": 50.0
-    },
-    "island_camera_offset_y@1220x2712": {
-      "type": "Float",
-      "value": 2.3967552
-    },
-    "island_camera_size@1220x2712": {
-      "type": "Float",
-      "value": 0.63461536
-    },
     "island_chip_alarm": {
       "type": "Boolean",
       "value": false
@@ -81,7 +100,7 @@
     },
     "island_chip_media": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_chip_network": {
       "type": "Boolean",
@@ -109,7 +128,7 @@
     },
     "island_hide_icons": {
       "type": "String",
-      "value": "notifications,system,clock"
+      "value": "clock,notifications"
     },
     "island_hide_icons_enabled": {
       "type": "Boolean",
@@ -117,11 +136,15 @@
     },
     "island_hide_in_owner_app": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_hide_live_updates": {
       "type": "Boolean",
       "value": false
+    },
+    "island_hide_on_shade": {
+      "type": "Boolean",
+      "value": true
     },
     "island_hide_status_bar_insets": {
       "type": "Boolean",
@@ -133,11 +156,11 @@
     },
     "island_live_updates_expanded": {
       "type": "Boolean",
-      "value": false
+      "value": true
     },
     "island_lock_mode_battery": {
       "type": "String",
-      "value": "unlocked"
+      "value": "always"
     },
     "island_lock_mode_notifications": {
       "type": "String",
@@ -146,10 +169,6 @@
     "island_lock_mode_time": {
       "type": "String",
       "value": "unlocked"
-    },
-    "island_max_items@1220x2712": {
-      "type": "Int",
-      "value": 6
     },
     "island_media_bubble": {
       "type": "Boolean",
@@ -215,6 +234,10 @@
       "type": "String",
       "value": "priority"
     },
+    "island_notif_hub_overflow": {
+      "type": "String",
+      "value": "Number"
+    },
     "island_notif_hub_silent": {
       "type": "Boolean",
       "value": true
@@ -225,7 +248,7 @@
     },
     "island_notif_peek_style": {
       "type": "String",
-      "value": "compact"
+      "value": "full"
     },
     "island_notif_skip_silent": {
       "type": "Boolean",
@@ -234,10 +257,6 @@
     "island_otp_enabled": {
       "type": "Boolean",
       "value": true
-    },
-    "island_padding_around@1220x2712": {
-      "type": "Float",
-      "value": 4.0
     },
     "island_persistent_order": {
       "type": "Boolean",
@@ -250,6 +269,10 @@
     "island_preview_stage": {
       "type": "String",
       "value": "auto"
+    },
+    "island_pulse_shadow_on_notification": {
+      "type": "Boolean",
+      "value": false
     },
     "island_secondary_bubble": {
       "type": "Boolean",
@@ -285,7 +308,7 @@
     },
     "island_show_network": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_show_notifications": {
       "type": "Boolean",
@@ -294,6 +317,10 @@
     "island_show_signal": {
       "type": "Boolean",
       "value": true
+    },
+    "island_show_sound_mode": {
+      "type": "Boolean",
+      "value": false
     },
     "island_show_time_battery": {
       "type": "Boolean",
@@ -333,15 +360,15 @@
     },
     "island_time_chip": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_time_day_suffix": {
       "type": "Boolean",
-      "value": true
+      "value": false
     },
     "island_time_format": {
       "type": "String",
-      "value": "24h"
+      "value": "system"
     },
     "island_time_leading_zero": {
       "type": "Boolean",
@@ -352,10 +379,6 @@
       "value": false
     },
     "island_transparency": {
-      "type": "Boolean",
-      "value": false
-    },
-    "island_use_auto_detect@1220x2712": {
       "type": "Boolean",
       "value": false
     }

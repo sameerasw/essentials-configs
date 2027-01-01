@@ -1,18 +1,18 @@
 {
   "id": "mmdstyle-83",
-  "title": "MmdStyle",
+  "title": "MmdStyle2",
   "description": "",
   "author": {
     "login": "mohammadjeddi98-cpu",
     "id": 341915535
   },
   "addedAt": "2026-12-22",
+  "updatedAt": "2027-01-01",
   "feature": "Island",
-  "appVersionName": "23.2",
-  "appVersionCode": 81,
-  "settings": 85,
+  "appVersionName": "23.3",
+  "appVersionCode": 82,
+  "settings": 91,
   "sections": [
-    "device",
     "interactions",
     "placement",
     "plugins",
@@ -24,8 +24,6 @@
     "android": "17",
     "screen": "1220x2712"
   },
-  "displays": [
-    "1220x2712"
-  ],
+  "displays": [],
   "preview": "preview.webp"
 }
