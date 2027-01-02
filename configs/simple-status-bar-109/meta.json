@@ -1,0 +1,27 @@
+{
+  "id": "simple-status-bar-109",
+  "title": "Simple Status Bar",
+  "description": "This split-pill \"island\" status bar turns the camera cutout into a live progress ring while separating active status from system info. Left pill: A rocket icon and 24%, with the border acting as a rounded progress bar. Center ring: A circular meter around the lens with 49 at the top and the time (1:29) at the bottom. Right pill: Wi-Fi, 21% battery, and a Do Not Disturb moon. Splitting live progress from core status keeps the layout glanceable.",
+  "author": {
+    "login": "NMaster23",
+    "id": 122946076
+  },
+  "addedAt": "2027-01-02",
+  "feature": "Island",
+  "appVersionName": "0.9",
+  "appVersionCode": 9,
+  "settings": 244,
+  "sections": [
+    "device",
+    "interactions",
+    "placement",
+    "plugins",
+    "timing",
+    "visuals"
+  ],
+  "device": null,
+  "displays": [
+    "1080x2424"
+  ],
+  "preview": "preview.webp"
+}
